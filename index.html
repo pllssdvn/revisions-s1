@@ -319,7 +319,18 @@ textarea.field{font:inherit;font-size:16px;resize:vertical}
 .who button{background:none;border:1px solid #4a4758;color:#c9c6d6;border-radius:8px;padding:4px 8px;font-size:12.5px;cursor:pointer}
 #gate[hidden]{display:none}
 #gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:#1d1b26}
-#gate form{width:min(400px,100%);background:#fffcf3;color:#1d1b26;border-radius:24px;padding:30px 28px;display:grid;gap:14px;box-shadow:0 30px 60px -20px #000}
+
+/*g2*/#gate form[hidden]{display:none!important}
+#gate .gbox,#xfer .gbox{width:min(420px,100%);background:#fffcf3;color:#1d1b26;border-radius:24px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px -20px #000;max-height:96vh;overflow:auto}
+#gate form{display:grid;gap:12px;background:none;box-shadow:none;padding:0;width:auto}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1ecdd;padding:4px;border-radius:12px}
+#gate .gtabs button{min-height:40px;background:none;font-size:15px}#gate .gtabs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.gnote{font-size:13.5px;color:#615e6e;margin:0}
+#xfer[hidden]{display:none}#xfer{position:fixed;inset:0;z-index:101;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6)}
+#xfer textarea{width:100%;font:12px/1.4 monospace;border:2px solid #ebe6d8;border-radius:12px;padding:10px;background:#fff;color:#1d1b26}
+#xfer button{min-height:44px;border:0;border-radius:12px;background:#ffd23f;color:#1d1b26;font:700 15px "Familjen Grotesk",sans-serif;cursor:pointer;padding:0 14px}
+#xfer .ghostb{background:#ebe6d8}#xfer .err{color:#11804a;font-weight:700}
+.who .xf{display:block;margin-top:6px;background:none;border:0;color:#ffd23f;font-size:12.5px;padding:0;cursor:pointer;text-decoration:underline}
 #gate h1{font-size:30px;margin:4px 0 0;color:#1d1b26}#gate p{margin:0;color:#615e6e}
 #gate label{display:grid;gap:4px;font-weight:700;font-size:14px}
 #gate input[type=text],#gate input[type=password]{padding:12px 14px;border:2px solid #ebe6d8;border-radius:12px;font-size:16px;background:#fff;color:#1d1b26}
@@ -330,32 +341,70 @@ textarea.field{font:inherit;font-size:16px;resize:vertical}
 </style>
 </head>
 <body>
-<div id="gate" hidden><form id="gform" autocomplete="on">
+<div id="gate" hidden><div class="gbox">
 <svg width="84" height="76" viewBox="0 0 130 120" aria-hidden="true"><path d="M40 30 30 6M90 30l10-24" stroke="#1d1b26" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="6" r="5" fill="#ff5a5f"/><circle cx="100" cy="6" r="5" fill="#2f6fe4"/><rect x="14" y="28" width="102" height="72" rx="22" fill="#ffd23f" stroke="#1d1b26" stroke-width="5"/><circle cx="50" cy="58" r="7" fill="#1d1b26"/><circle cx="80" cy="58" r="7" fill="#1d1b26"/><path d="M54 76q11 10 22 0" stroke="#1d1b26" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-<h1>Révisions S1</h1><p>Connecte-toi pour accéder à tes révisions.</p>
+<h1>Révisions S1</h1>
+<div class="gtabs" role="tablist"><button type="button" class="on" data-gt="in">Se connecter</button><button type="button" data-gt="up">Créer un compte</button></div>
+<form id="gform" autocomplete="on">
 <label>Identifiant<input type="text" id="gu" name="username" autocomplete="username" required></label>
 <label>Mot de passe<input type="password" id="gp" name="password" autocomplete="current-password" required></label>
 <label class="rem"><input type="checkbox" id="grem" checked>Rester connecté sur cet appareil</label>
-<div class="err" id="gerr" role="alert"></div><button id="gbtn">Se connecter</button></form></div>
+<div class="err" id="gerr" role="alert"></div><button id="gbtn">Se connecter</button></form>
+<form id="sform2" hidden autocomplete="off">
+<label>Choisis un identifiant<input type="text" id="su" autocomplete="username" required minlength="3" maxlength="30"></label>
+<label>Mot de passe (8 caractères min.)<input type="password" id="sp" autocomplete="new-password" required minlength="8"></label>
+<label>Confirme le mot de passe<input type="password" id="sp2" autocomplete="new-password" required></label>
+<label>Code d’invitation<input type="text" id="sc" autocomplete="off" required></label>
+<p class="gnote">Le compte est enregistré sur cet appareil. Pour retrouver ta progression ailleurs, utilise « Transférer ma progression » dans le menu.</p>
+<div class="err" id="serr" role="alert"></div><button id="sbtn">Créer mon compte</button></form>
+</div></div>
+<div id="xfer" hidden><div class="gbox"><h2 style="margin:0">Transférer ma progression</h2>
+<p class="gnote">Copie ce code sur cet appareil, puis colle-le sur l’autre appareil (connecté au même compte) et clique sur « Importer ».</p>
+<textarea id="xcode" rows="5"></textarea>
+<div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="xcopy">Copier mon code</button><button type="button" id="ximp">Importer ce code</button><button type="button" id="xclose" class="ghostb">Fermer</button></div>
+<div class="err" id="xerr" role="status"></div></div></div>
 <script>
 window.LOCK=(()=>{
  const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const bu=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
- let key=null,cache={};const L={user:null};
+ const $g=id=>document.getElementById(id);
+ let key=null,cache={},meta=null;const L={user:null};
+ const loc=()=>{try{return JSON.parse(localStorage.getItem('rv-accounts')||'{}')}catch(e){return{}}};
  async function imp(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
+ async function kek(pw,salt,use){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:meta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,use)}
+ async function unwrap(rec,pw){const k=await kek(pw,ub(rec.s),['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(rec.i)},k,ub(rec.k))}
  async function tryStored(){try{const v=sessionStorage.getItem('rv-k')||localStorage.getItem('rv-k');if(!v)return null;const o=JSON.parse(v);key=await imp(ub(o.k));L.user=o.n;return{u:o.u,n:o.n}}catch(e){return null}}
+ function remember(rec,raw,keep){const v=JSON.stringify({u:rec.u,n:rec.n,k:bu(raw)});sessionStorage.setItem('rv-k',v);if(keep)localStorage.setItem('rv-k',v)}
  L.unlock=async()=>{const st=await tryStored();if(st){try{await L.bundle('core');return st}catch(e){key=null;cache={};localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k')}}
-  const meta=await(await fetch('data/keys.json',{cache:'no-store'})).json();const g=document.getElementById('gate');g.hidden=false;document.getElementById('gu').focus();
-  return new Promise(res=>{document.getElementById('gform').onsubmit=async e=>{e.preventDefault();const btn=document.getElementById('gbtn'),err=document.getElementById('gerr');err.textContent='';btn.disabled=true;btn.textContent='Vérification…';
-   const u=document.getElementById('gu').value.trim().toLowerCase(),p=document.getElementById('gp').value;const rec=meta.users.find(x=>x.u===u);
-   try{if(!rec)throw 0;const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
-    const kek=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(rec.s),iterations:meta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(rec.i)},kek,ub(rec.k));key=await imp(raw);L.user=rec.n;
-    const v=JSON.stringify({u:rec.u,n:rec.n,k:bu(raw)});sessionStorage.setItem('rv-k',v);if(document.getElementById('grem').checked)localStorage.setItem('rv-k',v);
-    g.hidden=true;res({u:rec.u,n:rec.n})}catch(x){err.textContent='Identifiant ou mot de passe incorrect.';btn.disabled=false;btn.textContent='Se connecter'}}})};
+  meta=await(await fetch('data/keys.json',{cache:'no-store'})).json();const g=$g('gate');g.hidden=false;$g('gu').focus();
+  document.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{const up=b.dataset.gt==='up';document.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('on',x===b));$g('gform').hidden=up;$g('sform2').hidden=!up;(up?$g('su'):$g('gu')).focus()});
+  return new Promise(res=>{
+   $g('gform').onsubmit=async e=>{e.preventDefault();const btn=$g('gbtn'),err=$g('gerr');err.textContent='';btn.disabled=true;btn.textContent='Vérification…';
+    const u=$g('gu').value.trim().toLowerCase(),p=$g('gp').value;const rec=meta.users.find(x=>x.u===u)||loc()[u];
+    try{if(!rec)throw 0;const raw=await unwrap(rec,p);key=await imp(raw);L.user=rec.n;remember(rec,raw,$g('grem').checked);g.hidden=true;res({u:rec.u,n:rec.n})}
+    catch(x){err.textContent='Identifiant ou mot de passe incorrect.';btn.disabled=false;btn.textContent='Se connecter'}};
+   $g('sform2').onsubmit=async e=>{e.preventDefault();const btn=$g('sbtn'),err=$g('serr');err.textContent='';
+    const n=$g('su').value.trim(),u=n.toLowerCase(),p=$g('sp').value,p2=$g('sp2').value,c=$g('sc').value.trim();
+    if(!/^[\p{L}\p{N}_.\- ]{3,30}$/u.test(n)){err.textContent='Identifiant : 3 à 30 lettres, chiffres, espaces, - _ .';return}
+    if(p.length<8){err.textContent='Mot de passe trop court (8 caractères minimum).';return}
+    if(p!==p2){err.textContent='Les deux mots de passe ne sont pas identiques.';return}
+    if(meta.users.some(x=>x.u===u)||loc()[u]){err.textContent='Cet identifiant est déjà pris.';return}
+    btn.disabled=true;btn.textContent='Création…';
+    try{let raw;try{raw=await unwrap(meta.invite,c)}catch(x){throw new Error('code')}
+     const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kek(p,salt,['encrypt']);
+     const wk=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw);const rec={u,n,s:bu(salt),i:bu(iv),k:bu(wk),created:Date.now()};
+     const all=loc();all[u]=rec;localStorage.setItem('rv-accounts',JSON.stringify(all));
+     key=await imp(raw);L.user=n;remember(rec,raw,true);g.hidden=true;res({u,n,isNew:true})}
+    catch(x){err.textContent=x.message==='code'?'Code d’invitation incorrect.':'Impossible de créer le compte sur cet appareil.';btn.disabled=false;btn.textContent='Créer mon compte'}};
+  })};
  L.bundle=name=>cache[name]||(cache[name]=(async()=>{const r=await fetch('data/'+name+'.bin');if(!r.ok)throw new Error('fetch');const buf=new Uint8Array(await r.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   const txt=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return JSON.parse(txt)})().catch(e=>{delete cache[name];throw e}));
  L.logout=()=>{localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k');location.hash='';location.reload()};
+ L.transfer=(getState,setState)=>{const x=$g('xfer');x.hidden=false;$g('xerr').textContent='';
+  const st=getState();$g('xcode').value='RS1:'+btoa(unescape(encodeURIComponent(JSON.stringify(st))));
+  $g('xcopy').onclick=async()=>{try{await navigator.clipboard.writeText($g('xcode').value);$g('xerr').textContent='Code copié !'}catch(e){$g('xcode').select();$g('xerr').textContent='Sélectionné : fais Ctrl+C / Copier.'}};
+  $g('ximp').onclick=()=>{try{const v=$g('xcode').value.trim();if(!v.startsWith('RS1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));setState(o);$g('xerr').textContent='Progression importée ✓';setTimeout(()=>location.reload(),800)}catch(e){$g('xerr').textContent='Code invalide.'}};
+  $g('xclose').onclick=()=>{x.hidden=true}};
  return L})();
 </script>
 <div class="top"><button id="menu" aria-label="Ouvrir le menu">☰</button><a class="brand" href="#accueil">Révisions S1</a><span class="tx" id="tx"></span></div>
@@ -442,7 +491,7 @@ function renderNav(){
  $('#nav').innerHTML=[['accueil','Accueil','home'],['session','Session du jour','daily'],['fiches','Fiches','fiche'],['entrainement','S’entraîner','tools2'],['cartes','Flashcards','cards'],['quiz','Quiz','quiz'],['sprint','Sprint vrai/faux','sprint'],['examen','Examen blanc','exam'],['glossaire','Glossaire','gloss'],['outils','Outils de calcul','tools'],['cours','Mes cours','lib']].map(([k,l,i])=>`<a href="#${k}" class="${on(k)?'on':''}"><i>${ico(i,20)}</i>${l}</a>`).join('');
  renderMe()}
 function renderMe(){const l=level(ST.xp),b=lvlBase(l),n=lvlBase(l+1),p=l>=LEVELS.length-1?100:Math.round(100*(ST.xp-b)/(n-b));const st=streak();
- $('#me').innerHTML=`<div class="who"><span>${esc(LOCK.user||'')}</span><button id="logout" type="button">Déconnexion</button></div><b>Niv. ${l+1} · ${LEVELS[l]}</b><div class="xpbar"><i style="width:${p}%"></i></div><span style="color:#9c99aa">${ST.xp} XP · série ${st} jour${st>1?'s':''}</span>`;
+ $('#me').innerHTML=`<div class="who"><span>${esc(LOCK.user||'')}</span><button id="logout" type="button">Déconnexion</button></div><button class="xf" id="xferbtn" type="button">Transférer ma progression</button><b>Niv. ${l+1} · ${LEVELS[l]}</b><div class="xpbar"><i style="width:${p}%"></i></div><span style="color:#9c99aa">${ST.xp} XP · série ${st} jour${st>1?'s':''}</span>`;
  $('#tx').textContent=`${ST.xp} XP · 🔥${st}`}
 /* ---------- BIT ---------- */
 function bitSVG(mood){const eye=mood==='happy'?'<path d="M44 58q6-7 12 0M74 58q6-7 12 0" stroke="#1d1b26" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="50" cy="58" r="7" fill="#1d1b26"/><circle cx="80" cy="58" r="7" fill="#1d1b26"/><circle cx="52" cy="55" r="2.4" fill="#fff"/><circle cx="82" cy="55" r="2.4" fill="#fff"/>';
@@ -913,7 +962,7 @@ addEventListener('keydown',e=>{
  if(SP&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();answerSprint(e.key==='ArrowLeft');return}
  if(QZ&&$('#qcard')){if(/^[1-9]$/.test(e.key)){const i=+e.key-1;if(i<QZ.pool[QZ.i].o.length)choose(i)}else if(e.key==='Enter'&&!$('#qok').disabled){e.preventDefault();next()}return}
  const fl=$('#fl');if(fl&&e.key===' '){e.preventDefault();fl.classList.toggle('flip')}});
-document.addEventListener('click',e=>{if(e.target.id==='logout')LOCK.logout()});
+document.addEventListener('click',e=>{if(e.target.id==='logout')LOCK.logout();if(e.target.id==='xferbtn')LOCK.transfer(()=>ST,o=>{ST=Object.assign({},o);save()})});
 $('#menu').onclick=()=>$('#side').classList.toggle('open');
 $('#side').addEventListener('click',e=>{if(e.target===$('#side'))$('#side').classList.remove('open')});
 $('#sform').onsubmit=e=>{e.preventDefault();if(location.hash==='#recherche')doSearch($('#sq').value);else location.hash='recherche';$('#sq').blur()};
