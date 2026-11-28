@@ -374,8 +374,8 @@ window.LOCK=(()=>{
  async function unwrap(rec,pw){const k=await kek(pw,ub(rec.s),['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(rec.i)},k,ub(rec.k))}
  async function tryStored(){try{const v=sessionStorage.getItem('rv-k')||localStorage.getItem('rv-k');if(!v)return null;const o=JSON.parse(v);key=await imp(ub(o.k));L.user=o.n;return{u:o.u,n:o.n}}catch(e){return null}}
  function remember(rec,raw,keep){const v=JSON.stringify({u:rec.u,n:rec.n,k:bu(raw)});sessionStorage.setItem('rv-k',v);if(keep)localStorage.setItem('rv-k',v)}
- L.unlock=async()=>{const st=await tryStored();if(st){try{await L.bundle('core');return st}catch(e){key=null;cache={};localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k')}}
-  meta=await(await fetch('data/keys.json',{cache:'no-store'})).json();const g=$g('gate');g.hidden=false;$g('gu').focus();
+ L.unlock=async()=>{meta=await(await fetch('data/keys.json?t='+Date.now(),{cache:'no-store'})).json();const st=await tryStored();if(st){try{await L.bundle('core');return st}catch(e){key=null;cache={};localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k')}}
+  const g=$g('gate');g.hidden=false;$g('gu').focus();
   document.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{const up=b.dataset.gt==='up';document.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('on',x===b));$g('gform').hidden=up;$g('sform2').hidden=!up;(up?$g('su'):$g('gu')).focus()});
   return new Promise(res=>{
    $g('gform').onsubmit=async e=>{e.preventDefault();const btn=$g('gbtn'),err=$g('gerr');err.textContent='';btn.disabled=true;btn.textContent='Vérification…';
@@ -396,7 +396,7 @@ window.LOCK=(()=>{
      key=await imp(raw);L.user=n;remember(rec,raw,true);g.hidden=true;res({u,n,isNew:true})}
     catch(x){err.textContent=x.message==='code'?'Code d’invitation incorrect.':'Impossible de créer le compte sur cet appareil.';btn.disabled=false;btn.textContent='Créer mon compte'}};
   })};
- L.bundle=name=>cache[name]||(cache[name]=(async()=>{const r=await fetch('data/'+name+'.bin');if(!r.ok)throw new Error('fetch');const buf=new Uint8Array(await r.arrayBuffer());
+ L.bundle=name=>cache[name]||(cache[name]=(async()=>{const r=await fetch('data/'+name+'.bin?v='+encodeURIComponent((meta&&meta.v)||''),{cache:'no-cache'});if(!r.ok)throw new Error('fetch');const buf=new Uint8Array(await r.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   const txt=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();return JSON.parse(txt)})().catch(e=>{delete cache[name];throw e}));
  L.logout=()=>{localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k');location.hash='';location.reload()};
@@ -967,7 +967,7 @@ $('#menu').onclick=()=>$('#side').classList.toggle('open');
 $('#side').addEventListener('click',e=>{if(e.target===$('#side'))$('#side').classList.remove('open')});
 $('#sform').onsubmit=e=>{e.preventDefault();if(location.hash==='#recherche')doSearch($('#sq').value);else location.hash='recherche';$('#sq').blur()};
 (async()=>{
- try{const U=await LOCK.unlock();SKEY='rev-s1-'+U.u;loadST();const core=await LOCK.bundle('core');const c=core.catalog,r=core.rev,q=core.qcm;CAT=c;CH=r.chapters;REVCARDS=r.cards;OLDQ=r.quiz;EXS=r.ex;QCM=q}catch(e){$('#main').innerHTML='<div class="band"><div class="empty">Le contenu n’a pas pu être chargé. Recharge la page.</div></div>';return}
+ try{const U=await LOCK.unlock();SKEY='rev-s1-'+U.u;loadST();const core=await LOCK.bundle('core');const c=core.catalog,r=core.rev,q=core.qcm;CAT=c;CH=r.chapters;REVCARDS=r.cards;OLDQ=r.quiz;EXS=r.ex;QCM=q}catch(e){$('#main').innerHTML='<div class="band"><div class="empty"><p>Le contenu n’a pas pu être chargé.</p><button class="btn hl" onclick="LOCK.logout()">Se reconnecter</button></div></div>';return}
  CAT.forEach(d=>BYID[d.id]=d);CH.forEach(c=>CHM[c.id]=c);buildCards();
  if(ST.known){for(const k of Object.keys(ST.known)){const[s,f]=k.split('|');const c=CARDS.find(x=>x.s===s&&x.f===f);if(c)ST.box[c.id]=3}delete ST.known;save()}
  ST._lv=level(ST.xp);route()})();
