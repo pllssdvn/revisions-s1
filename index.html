@@ -228,8 +228,8 @@ h2{font-size:clamp(22px,2.6vw,27px);line-height:1.15;margin:34px 0 14px}
 .empty{padding:30px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:18px}
 .field{padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--paper);font-size:16px;width:100%}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;place-items:center;z-index:50;padding:20px;cursor:zoom-out}.lb.on{display:grid}.lb img{max-width:100%;max-height:92vh;background:#fff;border-radius:8px}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:60;font-family:"Familjen Grotesk"}
-.toast.on{opacity:1;transform:translateX(-50%)}
+.toast{position:fixed;bottom:18px;left:auto;right:18px;max-width:min(360px,calc(100vw - 36px));font-size:14.5px;transform:translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:60;font-family:"Familjen Grotesk"}
+.toast.on{opacity:.96;transform:none}@media(max-width:900px){.toast{top:8px;bottom:auto;right:auto;left:50%;transform:translate(-50%,-20px);padding:8px 14px;font-size:13.5px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.toast.on{transform:translate(-50%,0)}}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
 
 /* summaries */
@@ -330,7 +330,7 @@ textarea.field{font:inherit;font-size:16px;resize:vertical}
 #xfer textarea{width:100%;font:12px/1.4 monospace;border:2px solid #ebe6d8;border-radius:12px;padding:10px;background:#fff;color:#1d1b26}
 #xfer button{min-height:44px;border:0;border-radius:12px;background:#ffd23f;color:#1d1b26;font:700 15px "Familjen Grotesk",sans-serif;cursor:pointer;padding:0 14px}
 #xfer .ghostb{background:#ebe6d8}#xfer .err{color:#11804a;font-weight:700}
-.who .xf{display:block;margin-top:6px;background:none;border:0;color:#ffd23f;font-size:12.5px;padding:0;cursor:pointer;text-decoration:underline}
+.xf{display:block;margin:0 0 8px;background:none;border:0;color:#ffd23f;font:600 13px/1.3 inherit;font-family:inherit;padding:0;cursor:pointer;text-decoration:underline;text-align:left}.telnote{display:block;font-size:11.5px;color:#9c99aa;margin-top:6px;line-height:1.3}
 #gate h1{font-size:30px;margin:4px 0 0;color:#1d1b26}#gate p{margin:0;color:#615e6e}
 #gate label{display:grid;gap:4px;font-weight:700;font-size:14px}
 #gate input[type=text],#gate input[type=password]{padding:12px 14px;border:2px solid #ebe6d8;border-radius:12px;font-size:16px;background:#fff;color:#1d1b26}
@@ -360,6 +360,28 @@ table.mini{width:100%;border-collapse:collapse;margin:6px 0 10px}table.mini th,t
 textarea.field{width:100%;resize:vertical;font:inherit;line-height:1.5}
 .plg b{font-size:15px}
 @media (max-width:640px){.grades{justify-content:stretch}.gr{flex:1 1 40%;min-width:0}.ract .btn{flex:1 1 100%}.wk{grid-template-columns:1fr 60px 40px}}
+.todayc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:#ffd23f;border:3px solid #1d1b26;border-radius:24px;padding:22px 26px;box-shadow:6px 6px 0 #1d1b26}
+.todayc h1{margin:2px 0 4px;font-size:clamp(28px,4vw,44px)}.todayc p{margin:0;font-size:17px}.todayc .qkind{color:#1d1b26;opacity:.7}
+.todayc.done{background:#c7ecd6}.todayc .bigb{font-size:19px;min-height:56px;padding:0 30px;background:#1d1b26;color:#fff;border-color:#1d1b26}.todayc.done .bigb{background:#fff;color:#1d1b26}
+.ready{margin-top:12px;max-width:520px}.ready .meter{margin:6px 0 4px;background:rgba(255,255,255,.6)}.ready .meter i{background:#1d1b26}.ready small{font-size:13px;opacity:.75}
+.card .ready .meter{background:var(--soft)}.card .ready .meter i{background:#19a55b}
+.hero2{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:center;margin-top:22px}.bit.sm svg{width:120px;height:108px}.bit.sm .bubble{font-size:15px}
+.nav2{border-top:1px solid #3a3746;padding-top:8px;margin-top:4px}.nav2 a{font-size:14px;padding:7px 12px;color:#c9c6d6}.nav2 a i{width:18px;height:18px}
+.repb{background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:4px}.repb:hover{color:#c0283b}
+#repm{position:fixed;inset:0;background:rgba(20,18,30,.55);display:grid;place-items:center;z-index:80;padding:16px}#repm[hidden]{display:none}#repm .gbox{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:20px;width:min(460px,100%)}
+.fb.note{border-left:6px solid #2f6fe4;background:#eef4ff}
+.epbar{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px clamp(14px,4vw,40px);background:var(--paper);border-bottom:2px solid var(--ink)}
+.eppart{margin-bottom:16px}.epq{padding:12px 0;border-top:1px solid #ebe8df}.qq.sm{font-size:18px;margin:0 0 8px}.epopts{display:grid;gap:6px}.epopts label{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:2px solid #e4e1d8;border-radius:10px;cursor:pointer}.epopts label:has(input:checked){border-color:#2f6fe4;background:#eef4ff}.epopts input{margin-top:4px}
+.ctx{background:#f7f5ef;border-radius:12px;padding:12px 16px;margin-bottom:6px}.field.mono,pre{font-family:ui-monospace,Menlo,monospace;font-size:14.5px}
+.epc{padding:12px 0;border-top:1px solid #ebe8df}.epc.ok>b{color:var(--ok)}.epc.ko>b{color:#c0283b}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.cols2 pre,.cols2 .out{margin:2px 0 0;white-space:pre-wrap;background:#f7f5ef;border-radius:8px;padding:8px 10px}
+.selfp{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.selfp label{display:flex;gap:4px;align-items:center;padding:4px 10px;border:2px solid #e4e1d8;border-radius:99px;cursor:pointer}.selfp label:has(input:checked){border-color:#19a55b;background:#effaf3}
+.keys{display:grid;gap:6px;margin:10px 0 0}.keys label{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:2px solid #e4e1d8;border-radius:10px;cursor:pointer;font-size:15.5px}.keys label:has(input:checked){border-color:#19a55b;background:#effaf3}.keys input{margin-top:4px;accent-color:#19a55b}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.tiers div{border-radius:12px;padding:10px 12px;background:#f7f5ef}.tiers b{display:block;font-size:24px;font-family:"Familjen Grotesk"}.tiers span{font-size:13.5px;color:var(--muted)}.tiers .t2{background:#fff3d6}.tiers .t3{background:#dff4e7}.tiers .t4{background:#c7ecd6}
+.tbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#ebe8df}.tbar i{display:block}.tbar .t2{background:#ffd23f}.tbar .t3{background:#7fd3a0}.tbar .t4{background:#127a43}
+.fc.adm{height:170px;gap:3px}.fc.adm small{font-size:10.5px}.fc.adm span{font-size:11px}
+.hgrid{display:grid;grid-template-columns:18px repeat(24,1fr);gap:2px;align-items:center;font-size:11px}.hgrid i{display:block;height:14px;border-radius:2px}.hgrid small{font-size:10px;color:var(--muted)}
+.tscroll{overflow-x:auto}table.adm td,table.adm th{white-space:nowrap}.donei{opacity:.55}
+@media(max-width:700px){.todayc{grid-template-columns:1fr;padding:18px}.todayc .bigb{width:100%}.hero2{grid-template-columns:1fr;gap:10px}.hero2 .bit{display:flex;gap:10px;align-items:center;flex-direction:row-reverse;justify-self:stretch}.hero2 .bit svg{width:80px;height:72px;flex:none}.hero2 .bubble{margin:0;flex:1}.hero2 .bubble::after{display:none}.cols2{grid-template-columns:1fr}.tiers{grid-template-columns:repeat(2,1fr)}.epbar .btn{min-height:38px;padding:0 12px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -377,7 +399,7 @@ textarea.field{width:100%;resize:vertical;font:inherit;line-height:1.5}
 <label>Mot de passe (8 caractères min.)<input type="password" id="sp" autocomplete="new-password" required minlength="8"></label>
 <label>Confirme le mot de passe<input type="password" id="sp2" autocomplete="new-password" required></label>
 <label>Code d’invitation<input type="text" id="sc" autocomplete="off" required></label>
-<p class="gnote">Le compte est enregistré sur cet appareil. Pour retrouver ta progression ailleurs, utilise « Transférer ma progression » dans le menu.</p>
+<p class="gnote">Le compte est enregistré sur cet appareil. Pour retrouver ta progression ailleurs, utilise « Transférer ma progression » dans le menu.</p><p class="gnote" id="telnote" hidden>Des statistiques d’utilisation (connexions, nombre de réponses) sont visibles par l’administrateur du site.</p>
 <div class="err" id="serr" role="alert"></div><button id="sbtn">Créer mon compte</button></form>
 </div></div>
 <div id="xfer" hidden><div class="gbox"><h2 style="margin:0">Transférer ma progression</h2>
@@ -386,6 +408,8 @@ textarea.field{width:100%;resize:vertical;font:inherit;line-height:1.5}
 <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="xcopy">Copier mon code</button><button type="button" id="ximp">Importer ce code</button><button type="button" id="xclose" class="ghostb">Fermer</button></div>
 <div class="err" id="xerr" role="status"></div></div></div>
 <script>
+/* Statistiques : renseigner l'URL du projet Supabase et la clé « anon public » pour activer la collecte. */
+window.SUPA={url:'',key:''};
 window.LOCK=(()=>{
  const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const bu=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
  const $g=id=>document.getElementById(id);
@@ -397,12 +421,12 @@ window.LOCK=(()=>{
  async function tryStored(){try{const v=sessionStorage.getItem('rv-k')||localStorage.getItem('rv-k');if(!v)return null;const o=JSON.parse(v);key=await imp(ub(o.k));L.user=o.n;return{u:o.u,n:o.n}}catch(e){return null}}
  function remember(rec,raw,keep){const v=JSON.stringify({u:rec.u,n:rec.n,k:bu(raw)});sessionStorage.setItem('rv-k',v);if(keep)localStorage.setItem('rv-k',v)}
  L.unlock=async()=>{meta=await(await fetch('data/keys.json?t='+Date.now(),{cache:'no-store'})).json();const st=await tryStored();if(st){try{await L.bundle('core');return st}catch(e){key=null;cache={};localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k')}}
-  const g=$g('gate');g.hidden=false;$g('gu').focus();
+  const g=$g('gate');g.hidden=false;$g('gu').focus();if(window.SUPA&&SUPA.url&&SUPA.key)$g('telnote').hidden=false;
   document.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{const up=b.dataset.gt==='up';document.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('on',x===b));$g('gform').hidden=up;$g('sform2').hidden=!up;(up?$g('su'):$g('gu')).focus()});
   return new Promise(res=>{
    $g('gform').onsubmit=async e=>{e.preventDefault();const btn=$g('gbtn'),err=$g('gerr');err.textContent='';btn.disabled=true;btn.textContent='Vérification…';
     const u=$g('gu').value.trim().toLowerCase(),p=$g('gp').value;const rec=meta.users.find(x=>x.u===u)||loc()[u];
-    try{if(!rec)throw 0;const raw=await unwrap(rec,p);key=await imp(raw);L.user=rec.n;remember(rec,raw,$g('grem').checked);g.hidden=true;res({u:rec.u,n:rec.n})}
+    try{if(!rec)throw 0;const raw=await unwrap(rec,p);key=await imp(raw);L.user=rec.n;remember(rec,raw,$g('grem').checked);g.hidden=true;res({u:rec.u,n:rec.n,created:rec.created})}
     catch(x){err.textContent='Identifiant ou mot de passe incorrect.';btn.disabled=false;btn.textContent='Se connecter'}};
    $g('sform2').onsubmit=async e=>{e.preventDefault();const btn=$g('sbtn'),err=$g('serr');err.textContent='';
     const n=$g('su').value.trim(),u=n.toLowerCase(),p=$g('sp').value,p2=$g('sp2').value,c=$g('sc').value.trim();
@@ -415,7 +439,7 @@ window.LOCK=(()=>{
      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kek(p,salt,['encrypt']);
      const wk=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw);const rec={u,n,s:bu(salt),i:bu(iv),k:bu(wk),created:Date.now()};
      const all=loc();all[u]=rec;localStorage.setItem('rv-accounts',JSON.stringify(all));
-     key=await imp(raw);L.user=n;remember(rec,raw,true);g.hidden=true;res({u,n,isNew:true})}
+     key=await imp(raw);L.user=n;remember(rec,raw,true);g.hidden=true;res({u,n,isNew:true,created:rec.created})}
     catch(x){err.textContent=x.message==='code'?'Code d’invitation incorrect.':'Impossible de créer le compte sur cet appareil.';btn.disabled=false;btn.textContent='Créer mon compte'}};
   })};
  L.bundle=name=>cache[name]||(cache[name]=(async()=>{const r=await fetch('data/'+name+'.bin?v='+encodeURIComponent((meta&&meta.v)||''),{cache:'no-cache'});if(!r.ok)throw new Error('fetch');const buf=new Uint8Array(await r.arrayBuffer());
@@ -508,55 +532,17 @@ const ico=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="n
 function renderNav(){
  const h=location.hash.slice(1)||'accueil';
  const on=k=>h===k||(k==='fiches'&&(h.startsWith('f-')||h.startsWith('c-')))||(k==='entrainement'&&(h.startsWith('x-')||h.startsWith('g-')||h.startsWith('vocab-')))||(k==='cours'&&(h.startsWith('m-')||h.startsWith('d-')));
- $('#nav').innerHTML=[['accueil','Accueil','home'],['session','Séance du jour','daily'],['fiches','Fiches','fiche'],['entrainement','S’entraîner','tools2'],['cartes','Flashcards','cards'],['quiz','Quiz','quiz'],['sprint','Sprint vrai/faux','sprint'],['examen','Examen blanc','exam'],['glossaire','Glossaire','gloss'],['outils','Outils de calcul','tools'],['cours','Mes cours','lib'],['progres','Mes progrès','stats'],['plan','Planning','plan'],['methode','La méthode','brain']].map(([k,l,i])=>`<a href="#${k}" class="${on(k)||(k==='session'&&h==='seance')?'on':''}"><i>${ico(i,20)}</i>${l}</a>`).join('');
+ const sec=[['plan','Planning','plan'],['methode','La méthode','brain'],['glossaire','Glossaire','gloss'],['outils','Outils de calcul','tools'],['cours','Mes cours','lib']].concat(isAdmin()?[['admin','Admin','stats']]:[]);
+ const A=([k,l,i])=>`<a href="#${k}" class="${on(k)||(k==='session'&&h==='seance')||(k==='tests'&&['quiz','sprint','examen','epreuve'].includes(h))?'on':''}"><i>${ico(i,20)}</i>${l}</a>`;
+ $('#nav').innerHTML=[['accueil','Accueil','home'],['session','Séance du jour','daily'],['fiches','Fiches','fiche'],['entrainement','S’entraîner','tools2'],['cartes','Flashcards','cards'],['tests','Tests','exam'],['progres','Mes progrès','stats']].map(A).join('')+`<div class="nav2">${sec.map(A).join('')}</div>`;
  renderMe()}
 function renderMe(){const l=level(ST.xp),b=lvlBase(l),n=lvlBase(l+1),p=l>=LEVELS.length-1?100:Math.round(100*(ST.xp-b)/(n-b));const st=streak();
- $('#me').innerHTML=`<div class="who"><span>${esc(LOCK.user||'')}</span><button id="logout" type="button">Déconnexion</button></div><button class="xf" id="xferbtn" type="button">Transférer ma progression</button><b>Niv. ${l+1} · ${LEVELS[l]}</b><div class="xpbar"><i style="width:${p}%"></i></div><span style="color:#9c99aa">${ST.xp} XP · série ${st} jour${st>1?'s':''}</span>`;
+ $('#me').innerHTML=`<div class="who"><span>${esc(LOCK.user||'')}</span><button id="logout" type="button">Déconnexion</button></div><button class="xf" id="xferbtn" type="button">⇄ Transférer ma progression</button><b>Niv. ${l+1} · ${LEVELS[l]}</b><div class="xpbar"><i style="width:${p}%"></i></div><span style="color:#9c99aa">${ST.xp} XP · série ${st} jour${st>1?'s':''}</span>${TEL.on()?'<small class="telnote">Des statistiques d’utilisation (connexions, nombre de réponses) sont visibles par l’administrateur du site.</small>':''}`;
  $('#tx').textContent=`${ST.xp} XP · 🔥${st}`}
 /* ---------- BIT ---------- */
 function bitSVG(mood){const eye=mood==='happy'?'<path d="M44 58q6-7 12 0M74 58q6-7 12 0" stroke="#1d1b26" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="50" cy="58" r="7" fill="#1d1b26"/><circle cx="80" cy="58" r="7" fill="#1d1b26"/><circle cx="52" cy="55" r="2.4" fill="#fff"/><circle cx="82" cy="55" r="2.4" fill="#fff"/>';
  return `<svg width="190" height="170" viewBox="0 0 130 120" aria-label="Bit, la mascotte"><ellipse cx="65" cy="112" rx="40" ry="6" fill="rgba(0,0,0,.12)"/><path d="M40 30 30 6M90 30l10-24" stroke="#1d1b26" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="6" r="5" fill="#ff5a5f"/><circle cx="100" cy="6" r="5" fill="#2f6fe4"/><rect x="14" y="28" width="102" height="72" rx="22" fill="#ffd23f" stroke="#1d1b26" stroke-width="5"/><rect x="24" y="38" width="82" height="22" rx="10" fill="#fff3b8"/>${eye}<path d="M54 76q11 10 22 0" stroke="#1d1b26" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="88" r="4" fill="#19c37d"/><circle cx="46" cy="88" r="4" fill="#19c37d"/><circle cx="58" cy="88" r="4" fill="#1d1b26" opacity=".25"/><circle cx="36" cy="74" r="6" fill="#ff9aa2" opacity=".6"/><circle cx="94" cy="74" r="6" fill="#ff9aa2" opacity=".6"/></svg>`}
-function bitLine(){const st=streak(),td=ST.days[today()]||0,h=new Date().getHours();
- if(!ST.xp)return'Salut ! Moi c’est Bit. Ouvre une fiche et fais son prétest, ou lance la Séance du jour !';const du=ITEMLIST.filter(it=>isDue(it.id)).length;if(du>=10)return`${du} notions sont sur le point de s’envoler. Une séance de 10 minutes et c’est réglé !`;
- if(td>=ST.goal)return`Objectif du jour atteint (${td} XP) ! Encore un petit sprint ?`;
- if(st>=3)return`${st} jours d’affilée, tu es en feu ! On garde le rythme ?`;
- if(h<12)return'Bonjour ! 10 minutes de flashcards et la journée démarre bien.';
- if(h>=21)return'Petite révision du soir ? Le cerveau range tout pendant la nuit.';
- return`Il te reste ${ST.goal-td} XP pour ton objectif du jour. Allez !`}
 /* ---------- HOME ---------- */
-function home(){
- const td=ST.days[today()]||0,st=streak(),nMast=CARDS.filter(c=>mastered(c.id)).length,dueNow=ITEMLIST.filter(it=>isDue(it.id)).length,pi=planInfo();
- const ans=Object.values(ST.qs),dsv=Object.values(ST.ds||{});const ok=ans.reduce((a,r)=>a+r[0],0)+dsv.reduce((a,v)=>a+v.ok,0),tot=ans.reduce((a,r)=>a+r[0]+r[1],0)+dsv.reduce((a,v)=>a+v.n,0);
- const nq=allQ().length;const lastCh=ST.lastCh&&CHM[ST.lastCh];
- const M=(href,t,p,n,col,i,cls='')=>`<a class="mode ${cls}" href="#${href}" style="--mc:${col}">${ico(i,96)}<h3>${t}</h3><p>${p}</p><span class="n">${n}</span></a>`;
- return `<section class="band"><div class="wrap">
- <div class="hero"><div><h1>Prêt·e à <span class="hlt">réviser</span> ?</h1><p class="lead">Un résumé clair de chaque cours, des exercices comme au DS (calculs, SQL, cas pratiques…), des flashcards et des quiz. Chaque bonne réponse te rapporte de l’XP.</p>
- <div class="stats">
-  <div class="stat"><div class="ring" style="--p:${Math.min(100,Math.round(100*td/ST.goal))}"><em>${Math.min(100,Math.round(100*td/ST.goal))}%</em></div><b>${td}</b><span>XP aujourd’hui / ${ST.goal}</span></div>
-  <div class="stat"><b>🔥 ${st}</b><span>jour${st>1?'s':''} de suite</span></div>
-  <div class="stat"><b>${nMast}<small style="font-size:.5em;color:var(--muted)"> / ${CARDS.length}</small></b><span>notions maîtrisées</span></div>
-  <div class="stat"><b>${tot?Math.round(100*ok/tot)+' %':'—'}</b><span>bonnes réponses</span></div>
- </div></div>
- <div class="bit"><div class="bubble">${esc(bitLine())}</div>${bitSVG(td>=ST.goal?'happy':'')}</div></div>
- <div class="pair today" style="margin-top:26px"><span>${dueNow?`<b>${dueNow}</b> notion${dueNow>1?'s':''} à revoir maintenant`:'Rien en retard'}${pi&&pi.days>=0?` · 📅 ${esc(pi.name||'DS')} dans <b>${pi.days} j</b>`:''}</span><a class="btn pri" href="#session">Séance du jour</a></div>
- ${lastCh?`<div class="pair" style="margin-top:12px"><span>Reprendre : <b>${esc(lastCh.t)}</b></span><a class="btn hl" href="#c-${lastCh.id}">Continuer</a></div>`:''}
- <h2>Choisis ton entraînement</h2>
- <div class="modes">
- ${M('session','Séance du jour','Répétition espacée : ce que tu es sur le point d’oublier, puis du nouveau, matières mélangées. Chaque erreur revient jusqu’à réussite.',dueNow?dueNow+' à revoir':'≈ 10 min','#ffd23f','daily','big')}
- ${M('fiches','Fiches résumé','Chaque cours résumé : l’essentiel, tableaux, schémas, méthodes, ce qui tombe au DS.',CH.length+' chapitres','#2f6fe4','fiche')}
- ${M('entrainement','S’entraîner','Calculs à l’infini, cas pratiques corrigés, SQL, ordonner, classer, textes à trous.',(EXS.length+Object.keys(GEN).length)+' exercices','#19a55b','tools2')}
- ${M('cartes','Flashcards','Retourne, réponds de tête, classe : les notions sues sortent du paquet.',CARDS.length+' cartes','#e2701b','cards')}
- ${M('quiz','Quiz','Définitions, vrai/faux, QCM de révision et QCM des profs.',nq+' questions','#d63447','quiz')}
- ${M('sprint','Sprint vrai/faux','60 secondes, un maximum de bonnes réponses. Bats ton record !',ST.best.sprint?'Record : '+ST.best.sprint:'Pas encore de record','#0f8f86','sprint')}
- ${M('examen','Examen blanc','20 questions, 20 minutes, la correction seulement à la fin. Note sur 20.',ST.best.exam!=null?'Meilleure note : '+ST.best.exam+'/20':'Condition réelle','#5a52d6','exam')}
- ${M('progres','Mes progrès','Mémoire, régularité, calibration de ta confiance, pièges personnels et prévisions.',ST.traps&&ST.traps.length?ST.traps.length+' pièges':'Statistiques','#3a7d44','stats')}
- ${M('methode','La méthode','Pourquoi ce site te fait réviser comme ça : ce que dit la recherche.','9 techniques','#7a6f5a','brain')}
- ${M('glossaire','Glossaire','Les '+GLOSS.length+' termes de l’année, de A à Z, avec recherche.',GLOSS.length+' termes','#b8338a','gloss')}
- </div>
- <h2>Ma maîtrise par matière</h2>
- <div class="subj">${SUBJ.filter(s=>chapsOf(s.id).length).map(s=>{const cs=chapsOf(s.id);const m=Math.round(cs.reduce((a,c)=>a+chapProgress(c.id),0)/cs.length);return `<a class="divider" href="#fiches" data-fs="${s.id}" style="--c:${s.c}" data-tab="${esc(s.tab)}"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="mrow"><span>${chapsOf(s.id).length} fiches · ${CARDS.filter(c=>c.s===s.id).length} notions</span><span>${m} %</span></div><div class="meter"><i style="width:${m}%"></i></div></a>`}).join('')}</div>
- <p style="margin-top:26px;color:var(--muted);font-size:14.5px">Tes cours complets, TD, TP et corrigés sont toujours là, dans <a href="#cours">Mes cours</a>. Ta progression est enregistrée dans ce navigateur. <a href="#methode">Comment ça marche ?</a></p>
- </div></section>`}
 /* ---------- FICHES ---------- */
 let ficheFilter=null;
 function fichesView(){
@@ -572,7 +558,7 @@ const GENS_BY_CH={r2:[],r4:['cidr2mask','mask2cidr','ipnet','ipbc','classe','sam
 function chapProgress(id){const ex=exOf(id);const done=ex.filter(e=>ST.ex[e.id]!=null).length;const cm=chapMastery(id);return Math.round(ex.length?(cm+100*done/ex.length)/2:cm)}
 function ficheView(id){
  const c=CHM[id];if(!c)return fichesView();const s=SM[c.s];const list=chapsOf(c.s),i=list.indexOf(c),prev=list[i-1],next=list[i+1];
- ST.lastCh=id;save();if(!ST.fread[id]){ST.fread[id]=1;gain(15,'Fiche ouverte : +15 XP')}
+ ST.lastCh=id;if(!ST.fread[id])ST.fread[id]=1;save();
  const ex=exOf(id),gens=GENS_BY_CH[id]||[];const t=chTab[id]||'sum';
  let body='';
  if(t==='sum')body=`<article class="sumry">${c.sum}</article>`;
@@ -588,7 +574,7 @@ function ficheView(id){
  return `<section class="band fhead" style="--c:${s.c}"><div class="wrap"><div class="crumbs" style="color:#fffd"><a href="#fiches" style="border-color:#fff6">Fiches</a> · ${esc(s.n)}</div><h1>${esc(c.t)}</h1><p class="lead">${esc(c.intro)}</p>
  <div class="chtabs">${[['sum','Résumé'],['voc','Vocabulaire'],['ex','S’entraîner ('+(ex.length+gens.length+3)+')']].map(([k,l])=>`<button class="${k===t?'on':''}" data-ct="${k}" data-cid="${c.id}">${l}</button>`).join('')}<a href="#d-${c.doc}">Cours complet ↗</a></div></div></section>
  <section class="band" style="padding-top:26px"><div class="wrap">${acts}${body}
- <nav class="pager">${prev?`<a href="#c-${prev.id}"><small>← Chapitre précédent</small>${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="nx" href="#c-${next.id}"><small>Chapitre suivant →</small>${esc(next.t)}</a>`:''}</nav></div></section>`}
+ <p style="text-align:right;margin:18px 0 0">${repBtn({ref:'c-'+id,label:'Fiche '+c.t})}</p><nav class="pager">${prev?`<a href="#c-${prev.id}"><small>← Chapitre précédent</small>${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="nx" href="#c-${next.id}"><small>Chapitre suivant →</small>${esc(next.t)}</a>`:''}</nav></div></section>`}
 /* ---------- TRAINING ---------- */
 const ETY={order:'Remettre dans l’ordre',sort:'Classer',match:'Relier',cloze:'Texte à trous',sql:'Construire la requête SQL',cas:'Cas pratique',gen:'Calcul'};
 function exCard(e){const s=SM[e.s],b=ST.ex[e.id];return `<a class="exc" href="#x-${e.id}" style="--c:${s.c}"><span class="ety">${ETY[e.type]}</span><b>${esc(e.t)}</b><span>${esc(SM[e.s].n)}${e.type==='cas'?' · '+e.qs.length+' questions':''}</span>${b!=null?`<em class="done">${b===100?'✓ réussi':b+' %'}</em>`:''}</a>`}
@@ -611,8 +597,8 @@ function exShell(e,inner,opts={}){const s=SM[e.s],c=CHM[e.ch];
  <div class="card exbox" style="--c:${s.c}"><div class="qtop"><span class="chip" style="background:${s.c};color:#fff">${ETY[e.type]||'Exercice'}</span><span>${esc(s.n)}</span></div><h1 style="font-size:clamp(24px,3vw,32px)">${esc(e.t)}</h1>${e.c?`<p class="lead" style="margin-bottom:16px">${mdl(e.c)}</p>`:''}
  ${inner}<div id="exfb"></div>
  <div class="row" style="margin-top:18px;justify-content:space-between">${opts.noCheck?'<span></span>':'<button class="btn ghost" id="exsol">Voir la solution</button>'}<div class="row">${opts.extra||''}${opts.noCheck?'':'<button class="btn pri" id="exok">Vérifier</button>'}</div></div></div>
- ${c?`<p style="text-align:center;margin-top:16px"><a href="#c-${c.id}">Revoir la fiche « ${esc(c.t)} » →</a></p>`:''}</div></section>`}
-function exDone(e,pct){const first=ST.ex[e.id]==null;ST.ex[e.id]=Math.max(ST.ex[e.id]||0,pct);save();gain(pct===100?20:8,pct===100?(first?'Exercice réussi : +20 XP':'Encore réussi : +20 XP'):null);if(pct===100)confetti();
+ <p style="text-align:center;margin-top:16px">${c?`<a href="#c-${c.id}">Revoir la fiche « ${esc(c.t)} » →</a> · `:''}${repBtn({ref:e.id||e.type,label:'Exercice : '+e.t})}</p></div></section>`}
+function exDone(e,pct){TEL.ans(e.s,pct===100);const first=ST.ex[e.id]==null;ST.ex[e.id]=Math.max(ST.ex[e.id]||0,pct);save();gain(pct===100?20:8,pct===100?(first?'Exercice réussi : +20 XP':'Encore réussi : +20 XP'):null);if(pct===100)confetti();
  $('#exfb').innerHTML=`<div class="fb"><b class="${pct===100?'ok':'ko'}">${pct===100?'Parfait, tout est juste !':pct+' % de bonnes réponses.'}</b> ${pct<100?'Les erreurs sont en rouge : corrige puis revérifie, ou affiche la solution.':''}</div>`}
 function runEx(id){
  const e=EXS.find(x=>x.id===id);if(!e){$('#main').innerHTML=trainingView();return}
@@ -705,7 +691,7 @@ function runGen(k){const g=GEN[k];if(!g){$('#main').innerHTML=trainingView();ret
  if(hasSt)$$('#gmode button').forEach(b=>b.onclick=()=>{guided=b.dataset.gm==='g';draw()});
  const fresh=()=>{cur=g.f();draw();$('#exok').textContent='Vérifier';$('#exok').onclick=check};
  const check=()=>{let ok=true;$$('.gin').forEach(inp=>{const a=cur.a[+inp.dataset.i][1];let gd=nrm(inp.value)===nrm(a);if(!gd&&cur.tol){const x=parseFloat(nrm(inp.value)),y=parseFloat(nrm(a));gd=Math.abs(x-y)<=cur.tol}if(!gd&&a.startsWith('/'))gd=nrm('/'+inp.value.replace('/',''))===nrm(a);inp.classList.toggle('good',gd);inp.classList.toggle('bad',!gd);if(!gd)ok=false});
-  if(ok){streakG++;ST.gen[k]=(ST.gen[k]||0)+1;let msg='';
+  TEL.ans(g.s,ok);if(ok){streakG++;ST.gen[k]=(ST.gen[k]||0)+1;let msg='';
    if(guided&&cur.st&&!hint){ST.guide[k]=Math.min(cur.st.length,lvl()+1);if(lvl()>=cur.st.length){guided=false;msg=' Tu n’as plus besoin du guide : passage en mode « Seul ».'}else msg=' Prochain exercice : une étape de moins.'}
    if(ST.fs['g:'+k])grade('g:'+k,hint?2:3);save();gain(guided?6:10);$('#exfb').innerHTML=`<div class="fb"><b class="ok">Juste !${streakG>=3?' Série ×'+streakG:''}</b> ${esc(cur.sol)}<span class="hint" style="display:block;margin-top:4px">${msg}</span></div>`;$('#exok').textContent='Suivant';$('#exok').onclick=fresh}
   else{streakG=0;if(guided&&cur.st&&lvl()>0){ST.guide[k]=lvl()-1;save()}$('#exfb').innerHTML=`<div class="fb"><b class="ko">Pas encore.</b> ${guided?'Utilise un indice, ou ':''}corrige ou affiche la solution.</div>`}};
@@ -749,13 +735,13 @@ function drawQ(){
  <div class="${q.vf?'vfb':'opts'}">${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${q.vf?'':`<kbd>${i+1}</kbd>`}<span>${fmt(o)}</span></button>`).join('')}</div>
  <div id="fb"></div>
  <div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn ghost" id="qquit">${z.exam?'Rendre la copie':'Arrêter'}</button><button class="btn pri" id="qok" disabled>${z.exam?'Suivante':'Valider'}</button></div>
- </div></div></section>`;
+ </div><p style="text-align:center;margin-top:10px">${repBtn({ref:q.id,label:String(q.q).slice(0,160)})}</p></div></section>`;
  $$('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
  $('#qquit').onclick=endQuiz;$('#qok').onclick=next;
  if(z.exam)tick()}
 function choose(i){const z=QZ;if(!z||z.done)return;const q=z.pool[z.i];if(q.a.length>1){z.sel.has(i)?z.sel.delete(i):z.sel.add(i)}else z.sel=new Set([i]);$$('.opt').forEach(x=>x.classList.toggle('sel',z.sel.has(+x.dataset.i)));$('#qok').disabled=!z.sel.size;if(q.vf&&!z.exam)next()}
 function next(){const z=QZ;if(!z)return;const q=z.pool[z.i];
- if(!z.done){if(!z.sel.size)return;const good=q.a.length===z.sel.size&&q.a.every(a=>z.sel.has(a));rec(q.id,good);z.answers.push({q,sel:[...z.sel],good});
+ if(!z.done){if(!z.sel.size)return;const good=q.a.length===z.sel.size&&q.a.every(a=>z.sel.has(a));rec(q.id,good);TEL.ans(q.s,good);z.answers.push({q,sel:[...z.sel],good});
   if(good){z.score++;z.combo++;z.maxc=Math.max(z.maxc,z.combo);const g=10+Math.min(z.combo-1,5)*2;z.xp+=g;gain(g)}else{z.combo=0;z.wrong.push({q,sel:[...z.sel]})}
   save();renderMe();
   if(z.exam){z.i++;z.sel=new Set();if(z.i<z.pool.length)drawQ();else endQuiz();return}
@@ -804,7 +790,7 @@ function nextStmt(){SP.cur=sprintStmt(SP.subj);const s=SM[SP.cur.s];
  $('#main').innerHTML=`<section class="band"><div class="narrow"><div class="card" id="spc"><div class="qtop"><span class="chip" style="background:${s.c};color:#fff">${esc(s.n)}</span><span class="row" style="gap:10px"><span class="combo">${SP.score} pts</span><span class="timer" id="spt">60 s</span></span></div>
  <p class="qq" style="min-height:3.8em">${esc(SP.cur.t)}</p><div class="vfb"><button class="opt" data-v="1">← Vrai</button><button class="opt" data-v="0">Faux →</button></div></div></div></section>`;
  $$('#spc .opt').forEach(b=>b.onclick=()=>answerSprint(b.dataset.v==='1'))}
-function answerSprint(v){if(!SP)return;const ok=v===SP.cur.v;SP.n++;SP.log.push({...SP.cur,ok});if(ok){SP.score++;gain(5)}else{SP.end-=3000;$('#spc').classList.add('shake')}
+function answerSprint(v){if(!SP)return;const ok=v===SP.cur.v;SP.n++;TEL.ans(SP.cur.s,ok);SP.log.push({...SP.cur,ok});if(ok){SP.score++;gain(5)}else{SP.end-=3000;$('#spc').classList.add('shake')}
  const b=$$('#spc .opt')[v?0:1];b.classList.add(ok?'good':'bad');setTimeout(()=>SP&&nextStmt(),ok?220:600)}
 function endSprint(){clearInterval(window._sp);const z=SP;SP=null;const rec=z.score>(ST.best.sprint||0);if(rec)ST.best.sprint=z.score;save();renderMe();if(rec&&z.score)confetti();
  const wr=z.log.filter(l=>!l.ok);
@@ -833,7 +819,7 @@ function drawCard(){
  const c=e.c,s=SM[c.s],st=ST.fs[c.id],front=FC.rev?c.b:c.f,back=FC.rev?c.f:c.b;
  const lv=!st?'Nouvelle':mastered(c.id)?'Maîtrisée':'Mémoire : '+fmtIvl(Math.round(st[0]));
  box.innerHTML=`<div class="flash" style="--c:${s.c}"><div class="fl" id="fl" tabindex="0" role="button" aria-label="Retourner la carte"><div class="face"><span class="chip tagc" style="background:${s.c};color:#fff">${esc(s.n)}</span><span class="lvt">${e.first?esc(lv):'À reprendre'}</span><p style="${FC.rev?'font-family:Atkinson Hyperlegible;font-weight:400;font-size:21px':''}">${esc(front)}</p><small>Carte ${FC.i+1} / ${FC.deck.length} · touche pour retourner</small></div><div class="face back"><p style="${FC.rev?'font-family:Familjen Grotesk;font-weight:700;font-size:28px':''}">${esc(back)}</p>${c.ch?`<small><a href="#c-${c.ch}">fiche : ${esc(CHM[c.ch].t)}</a></small>`:''}</div></div>
- <div id="fgr" class="row" style="justify-content:center;margin-top:22px"><button class="btn pri" id="fflip">Retourner</button></div></div>`;
+ <div id="fgr" class="row" style="justify-content:center;margin-top:22px"><button class="btn pri" id="fflip">Retourner</button></div><p style="text-align:center;margin-top:8px">${repBtn({ref:c.id,label:'Carte : '+c.f})}</p></div>`;
  const fl=$('#fl');const flip=()=>{fl.classList.add('flip');showGrades()};fl.onclick=ev=>{if(ev.target.closest('a'))return;fl.classList.contains('flip')?fl.classList.remove('flip'):flip()};$('#fflip').onclick=flip}
 function showGrades(){const e=FC.deck[FC.i];if(!e||$('#fgr .grades'))return;
  $('#fgr').innerHTML=`<div class="grades">${[[1,'À revoir'],[2,'Difficile'],[3,'Bien'],[4,'Facile']].map(([g,l])=>`<button class="btn gr g${g}" data-fg="${g}"><b>${l}</b><small>${e.first?previewIvl(e.c.id,g):''}</small></button>`).join('')}</div>`;
@@ -848,7 +834,7 @@ function bindCards(){
 function rerenderCards(){$('#main').innerHTML=cardsView();bindCards()}
 /* ---------- LIBRARY ---------- */
 const pct=s=>{const d=docsOf(s);return d.length?Math.round(100*d.filter(x=>ST.seen[x.id]).length/d.length):0};
-function library(){return `<section class="band"><div class="wrap"><h1>Mes cours</h1><p class="lead">Tous les documents d’origine : cours, TD, TP, corrigés et évaluations (${CAT.length} documents).</p>
+function library(){return `<section class="band"><div class="wrap"><h1>Mes cours</h1><p class="lead">Tous les documents d’origine : cours, TD, TP, corrigés et évaluations (${CAT.length} documents).</p>${'serviceWorker' in navigator?'<p><button class="btn" id="offl" type="button">Rendre tous les cours disponibles hors connexion (≈ 15 Mo)</button></p>':''}
  <div class="subj" style="margin-top:20px">${SUBJ.map(s=>{const d=docsOf(s.id),p=pct(s.id);return `<a class="divider" href="#m-${s.id}" style="--c:${s.c}" data-tab="${esc(s.tab)}"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="mrow"><span>${d.length} documents</span><span>${p} % lus</span></div><div class="meter"><i style="width:${p}%"></i></div></a>`}).join('')}</div></div></section>`}
 let subTab={};
 function subject(id){
@@ -875,7 +861,7 @@ async function doc(id){
  <div class="prose" id="prose"><p style="color:var(--muted)">Chargement…</p></div>
  <nav class="pager">${prev?`<a href="#d-${prev.id}"><small>← Précédent</small>${esc(prev.t)}</a>`:'<span></span>'}${next?`<a class="nx" href="#d-${next.id}"><small>Suivant →</small>${esc(next.t)}</a>`:''}</nav>
  </article><aside class="toc" id="toc"></aside></div></section>`;
- $('#seen').onclick=()=>{if(ST.seen[id])delete ST.seen[id];else{ST.seen[id]=1;gain(10,'Document lu : +10 XP')}save();const b=$('#seen');b.textContent=ST.seen[id]?'✓ Lu':'Marquer comme lu';b.classList.toggle('pri',!ST.seen[id])};
+ $('#seen').onclick=()=>{if(ST.seen[id])delete ST.seen[id];else{ST.seen[id]=1}save();const b=$('#seen');b.textContent=ST.seen[id]?'✓ Lu':'Marquer comme lu';b.classList.toggle('pri',!ST.seen[id])};
  let html=cache.get(id);
  if(!html){try{const b=await LOCK.bundle('docs-'+d.s);html=b[id]||'<p>Document introuvable.</p>';cache.set(id,html)}catch(e){html='<p>Impossible de charger ce document.</p>'}}
  if(location.hash.slice(1)!=='d-'+id)return;
@@ -980,10 +966,11 @@ function grade(id,g,meta={}){
  const now=Date.now(),st=ST.fs[id];const r=fsNext(st,g,now);
  const reps=(st?st[4]:0)+1,lapses=(st?st[5]:0)+(g===1&&st&&st[0]?1:0);
  ST.fs[id]=[+r.s.toFixed(3),+r.d.toFixed(3),r.due,now,reps,lapses];
- const d=today();const ds=ST.ds[d]||(ST.ds[d]={n:0,ok:0,nw:0});ds.n++;if(g>1)ds.ok++;if(!st)ds.nw++;
+ const d=today();const ds=ST.ds[d]||(ST.ds[d]={n:0,ok:0,nw:0});ds.n++;if(g>1)ds.ok++;if(!st)ds.nw++;TEL.ans((ITEMS[id]||{}).s,g>1);
  if(meta.conf){const c=ST.cal[meta.conf]||(ST.cal[meta.conf]=[0,0]);c[0]++;if(meta.correct)c[1]++}
  if(meta.conf==='sure'&&meta.correct===false){ST.traps=ST.traps||[];if(!ST.traps.includes(id))ST.traps.unshift(id);ST.traps=ST.traps.slice(0,60)}
  save()}
+const previewIvlAfter=id=>{const st=ST.fs[id];return st?fmtIvl(Math.max(1,Math.round((st[2]-Date.now())/DAY))):'quelques jours'};
 const isDue=(id,now=Date.now())=>{const st=ST.fs[id];return st&&st[2]<=now};
 const retr=id=>{const st=ST.fs[id];if(!st)return 0;return fsR(Math.max(0,(Date.now()-st[3])/DAY),st[0])};
 const mastered=id=>{const st=ST.fs[id];return !!st&&st[0]>=MASTER_S};
@@ -993,7 +980,7 @@ function buildItems(){
  ITEMS={};const add=it=>{ITEMS[it.id]=it};
  CH.forEach(c=>{c.defs.forEach((d,i)=>add({id:'c:'+c.id+':'+i,t:'n',s:c.s,ch:c.id,i,term:d[0],def:d[1]}));
   c.vf.forEach((v,i)=>add({id:'v:'+c.id+':'+i,t:'v',s:c.s,ch:c.id,i,q:v[0],ans:v[1],e:v[2]||''}));
-  (c.why||[]).forEach((w,i)=>add({id:'w:'+c.id+':'+i,t:'w',s:c.s,ch:c.id,i,q:w[0],a:w[1]}))});
+  (c.why||[]).forEach((w,i)=>add({id:'w:'+c.id+':'+i,t:'w',s:c.s,ch:c.id,i,q:w[0],a:w[1],keys:(c.whyk||[])[i]||null}))});
  REVCARDS.forEach((c,i)=>add({id:'o:'+i,t:'o',s:c[0],ch:null,f:c[1],b:c[2]}));
  OLDQ.forEach((q,i)=>add({id:'m'+i,t:'q',s:q[0],ch:null,q:q[1],o:q[2],a:[q[3]],e:q[4]}));
  for(const[k,v]of Object.entries(QCM))v.questions.forEach((q,i)=>add({id:k+'-'+i,t:'q',s:v.s,ch:null,doc:v.doc,q:q[0].replace(/^Question \d+\s*:\s*/,''),o:q[1],a:q[2].map(n=>n-1),e:'',prof:1}));
@@ -1003,7 +990,7 @@ function buildItems(){
  if(ST.box&&Object.keys(ST.box).length&&!ST._migr){const now=Date.now();for(const[id,l]of Object.entries(ST.box)){if(!ITEMS[id]||ST.fs[id])continue;const s=[0,1,4,10][Math.min(l,3)];if(s)ST.fs[id]=[s,5,now,now-DAY,l,0]}ST._migr=1;save()}}
 const itemsOfCh=ch=>ITEMLIST.filter(it=>it.ch===ch);
 /* ---------- maîtrise ---------- */
-const masteryOf=list=>{const ns=list.filter(it=>it.t==='n'||it.t==='o');if(!ns.length)return 0;return Math.round(100*ns.reduce((a,it)=>{const st=ST.fs[it.id];return a+(st?Math.min(1,st[0]/MASTER_S):0)},0)/ns.length)};
+const masteryOf=list=>{const ns=list.filter(it=>it.t==='n'||it.t==='o');if(!ns.length)return 0;return Math.round(100*ns.reduce((a,it)=>{const st=ST.fs[it.id];return a+(st?Math.min(1,st[0]/SOLID_S):0)},0)/ns.length)};
 function mastery(s){return masteryOf(ITEMLIST.filter(it=>it.s===s))}
 function chapMastery(id){return masteryOf(itemsOfCh(id))}
 /* ---------- tolérance de saisie ---------- */
@@ -1023,7 +1010,7 @@ function present(it,opt={}){
  if(it.t==='o')return{kind:'self',lab:'Réponds de tête, puis vérifie',q:it.f,a:it.b};
  if(it.t==='v')return{kind:'vf',lab:'Vrai ou faux ?',q:it.q,o:['Vrai','Faux'],a:[it.ans?0:1],e:it.e};
  if(it.t==='q')return{kind:'mcq',lab:it.prof?'QCM du prof':'QCM',q:it.q,o:it.o,a:it.a,e:it.e,doc:it.doc};
- if(it.t==='w')return{kind:'self',lab:'Pourquoi ? Explique avant de regarder',q:it.q,a:it.a,why:1};
+ if(it.t==='w')return{kind:'self',lab:'Pourquoi ? Explique avant de regarder',q:it.q,a:it.a,why:1,keys:it.keys};
  if(it.t==='g'){const g=GEN[it.k],x=g.f();return{kind:'gen',lab:'Calcul · '+g.t,q:x.q,inst:x}}}
 /* ---------- constitution de la séance du jour ---------- */
 function planInfo(){const p=ST.plan;if(!p||!p.date)return null;const days=Math.ceil((new Date(p.date+'T08:00')-Date.now())/DAY);return{...p,days}}
@@ -1064,7 +1051,7 @@ function drawRun(){
  <p class="qkind">${esc(p.lab)}${p.a&&p.a.length>1?' · plusieurs réponses':''}</p>
  <p class="qq ${p.qdef?'def':''}">${p.kind==='gen'?p.q:fmt(p.q)}</p>${body}<div id="fb"></div>
  <div class="row" id="ract" style="margin-top:18px;justify-content:space-between"><button class="btn ghost" id="rquit">Terminer</button>${actions}</div></div>
- ${it.ch?`<p style="text-align:center;margin-top:12px;font-size:14px"><a href="#c-${it.ch}">Fiche : ${esc(CHM[it.ch].t)}</a></p>`:''}</div></section>`;
+ <p style="text-align:center;margin-top:12px;font-size:14px">${it.ch?`<a href="#c-${it.ch}">Fiche : ${esc(CHM[it.ch].t)}</a> · `:''}${repBtn({ref:it.id,label:(p.kind==='gen'?'Calcul : '+GEN[it.k].t:String(it.q||it.term||it.f||'').slice(0,160))})}</p></div></section>`;
  $('#rquit').onclick=endRun;
  cur.sel=new Set();
  const enableConf=on=>$$('[data-cf]').forEach(b=>b.disabled=!on);
@@ -1079,29 +1066,34 @@ function answerRun(conf){const r=RS,cur=r.q[r.i],p=cur.p;if(cur.answered)return;
  const g=!correct?1:conf==='sure'?3:conf==='hes'?2:1;
  if(RS.mode==='pre'){const hd=correct?'<b class="ok">Bien trouvé !</b>':'<b class="ko">Normal de ne pas savoir encore.</b> Retiens la réponse : tu vas la retrouver dans le résumé.';finishRun(correct,1,null,hd+' '+esc(p.e||'')+(p.kind==='type'&&!correct?`<div style="margin-top:4px">Réponse attendue : <b>${esc(p.ans)}</b></div>`:''),false);return}
  let head=correct?(conf==='guess'?'<b class="ok">Bonne réponse</b> — mais au hasard : on la reverra vite.':conf==='hes'?'<b class="ok">Juste !</b> Tu hésitais : elle reviendra un peu plus tôt.':`<b class="ok">${pickN(['Exact !','Parfait.','Bien vu !','Oui !'],1)[0]}</b>`):
-  conf==='sure'?'<b class="ko">Erreur avec certitude.</b> Lis bien la correction : ce sont justement les erreurs qu’on retient le mieux une fois corrigées.':'<b class="ko">Pas tout à fait.</b>';
+  conf==='sure'?'<b class="ko">Pas cette fois.</b> Tu pensais savoir : prends 5 secondes pour lire la correction, cette notion reviendra bientôt et tu la retiendras.':'<b class="ko">Pas tout à fait.</b> Elle revient dans quelques questions.';
  if(!correct&&conf==='sure')r.sureErr++;
  const extra=p.kind==='type'&&!correct?`<div style="margin-top:4px">Réponse attendue : <b>${esc(p.ans)}</b></div>`:'';
  const more=p.doc&&BYID[p.doc]?`<div style="font-size:14px;margin-top:4px;color:var(--muted)">QCM du cours · <a href="#d-${p.doc}">${esc(BYID[p.doc].t)}</a></div>`:'';
  finishRun(correct,g,{conf,correct},head+' '+esc(p.e||'')+extra+more,conf==='sure'&&!correct)}
 function showSelf(){const r=RS,cur=r.q[r.i],p=cur.p;const mine=$('#rself').value.trim();
+ if(p.why&&p.keys&&p.keys.length>1){$('#fb').innerHTML=`<div class="fb"><b>Réponse modèle</b><p class="hint" style="margin:2px 0 0">Coche les idées que tu avais${mine?' dans ton explication':' en tête'}, même avec d’autres mots :</p><div class="keys">${p.keys.map((k,i)=>`<label><input type="checkbox" data-k="${i}"> ${esc(k)}</label>`).join('')}</div></div>`;
+  $('#ract').innerHTML=`<button class="btn ghost" id="rquit">Terminer</button><button class="btn pri" id="rkok">Valider</button>`;$('#rquit').onclick=endRun;
+  $('#rkok').onclick=()=>{const n=$$('[data-k]').length,c=$$('[data-k]:checked').length,ratio=c/n;const g=ratio>=.99?3:ratio>=.5?2:1;cur.answered=true;applyRun(g>1,g);
+   $('#fb').insertAdjacentHTML('beforeend',`<div class="fb ${g>1?'':'note'}" style="margin-top:8px"><b class="${g>1?'ok':''}">${g===3?'Toutes les idées y sont, bravo !':g===2?'L’essentiel y est.':'Pas encore complet, c’est normal.'}</b> ${g===3?'Prochaine révision dans '+previewIvlAfter(cur.it.id):g===2?'Elle reviendra un peu plus tôt pour compléter.':'Relis les idées ci-dessus : la question revient dans la séance.'}</div>`);
+   $('#ract').innerHTML=`<button class="btn ghost" id="rquit">Terminer</button><button class="btn pri" id="rnext">Suivant</button>`;$('#rquit').onclick=endRun;$('#rnext').onclick=nextRun;$('#rnext').focus()};return}
  $('#fb').innerHTML=`<div class="fb"><b>Réponse</b><p style="margin:4px 0 0">${mdl(p.a)}</p>${mine?`<p class="hint" style="margin:8px 0 0">Compare avec ce que tu as écrit : l’idée principale y est-elle ?</p>`:''}</div>`;
  const it=cur.it;$('#ract').innerHTML=`<button class="btn ghost" id="rquit">Terminer</button><div class="grades">${[[1,'À revoir'],[2,'Difficile'],[3,'Bien'],[4,'Facile']].map(([g,l])=>`<button class="btn gr g${g}" data-g="${g}"><b>${l}</b><small>${cur.first&&r.mode!=='pre'?previewIvl(it.id,g):''}</small></button>`).join('')}</div>`;
  $('#rquit').onclick=endRun;$$('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;cur.answered=true;applyRun(g>1,g);nextRun()})}
 function finishRun(correct,g,meta,html,sure){const r=RS,cur=r.q[r.i];cur.answered=true;if(!correct&&$('#qcard'))$('#qcard').classList.add('shake');
- $('#fb').innerHTML=`<div class="fb ${sure?'sure':''}">${html}</div>`;applyRun(correct,g,meta);
+ $('#fb').innerHTML=`<div class="fb ${sure?'note':''}">${html}</div>`;applyRun(correct,g,meta);
  $('#ract').innerHTML=`<button class="btn ghost" id="rquit">Terminer</button><button class="btn pri" id="rnext">Suivant</button>`;$('#rquit').onclick=endRun;$('#rnext').onclick=nextRun;$('#rnext').focus()}
 function applyRun(correct,g,meta){const r=RS,cur=r.q[r.i];
- if(cur.first){if(r.mode!=='pre')grade(cur.it.id,g,meta||{});if(correct)r.firstOk++;else r.errs.push(cur.it)}
- if(correct){r.ok++;const x=cur.first?10:4;r.xp+=x;gain(x)}
+ if(cur.first){cur.wasDue=!!ST.fs[cur.it.id];if(r.mode!=='pre')grade(cur.it.id,g,meta||{});if(correct)r.firstOk++;else r.errs.push(cur.it)}
+ if(correct){r.ok++;const x=!cur.first?3:cur.wasDue?15:8;r.xp+=x;gain(x)}
  cur.correct=correct;cur.tries=(cur.tries||0)+1;if(!correct&&r.mode!=='pre'&&cur.tries<(cur.it.t==='g'?2:4)){const back={it:cur.it,first:false,tries:cur.tries};r.q.splice(Math.min(r.i+4,r.q.length),0,back)}}
-function nextRun(){const r=RS;r.done++;r.i++;if(r.i>=r.q.length)endRun();else{drawRun();scrollTo(0,0)}}
-function endRun(){const r=RS;if(!r)return;RS=null;const n=r.done||0,first=r.total;const pct=first?Math.round(100*r.firstOk/Math.max(1,Math.min(first,n||first))):0;
+function nextRun(){const r=RS;r.done++;r.i++;if(r.i>=r.q.length){r.finished=true;endRun()}else{drawRun();scrollTo(0,0)}}
+function endRun(){const r=RS;if(!r)return;RS=null;if(r.done)TEL.ev('session',{t:r.title,n:r.done,ok:r.firstOk});if(r.finished&&r.title==='Séance du jour'){ST.sdone=ST.sdone||{};if(!ST.sdone[today()]){ST.sdone[today()]=1;save();setTimeout(()=>toast('Séance du jour terminée ✓'),300)}}const n=r.done||0,first=r.total;const pct=first?Math.round(100*r.firstOk/Math.max(1,Math.min(first,n||first))):0;
  if(pct>=80&&n>=5)confetti();const lvBefore=ST._lv;ST._lv=level(ST.xp);save();
  const tomorrow=ITEMLIST.filter(it=>{const st=ST.fs[it.id];return st&&st[2]<=Date.now()+DAY}).length;
  $('#main').innerHTML=`<section class="band"><div class="narrow"><div class="card">
  <p class="qkind">${esc(r.title)} terminée</p><div class="big">${r.firstOk}<span style="font-size:.4em;color:var(--muted)"> / ${Math.min(first,n)} du premier coup</span></div>
- <div class="row" style="margin:14px 0"><span class="chip">+${r.xp} XP</span><span class="chip">${n} réponses</span>${r.sureErr?`<span class="chip k-sujet">${r.sureErr} erreur${r.sureErr>1?'s':''} avec certitude</span>`:''}<span class="chip">${tomorrow} à revoir d’ici demain</span></div>
+ <div class="row" style="margin:14px 0"><span class="chip">+${r.xp} XP</span><span class="chip">${n} réponses</span><span class="chip">${tomorrow} à revoir d’ici demain</span></div>
  ${r.mode==='pre'?'<p>Le prétest est fait : maintenant, lis le résumé. Tu vas retrouver les réponses — c’est là que ça s’ancre.</p>':'<p>Chaque notion ratée est revenue jusqu’à ce que tu la trouves : c’est le réapprentissage. L’algorithme a programmé la prochaine révision de chacune au moment où tu risques de l’oublier.</p>'}
  <div class="row">${r.mode==='pre'&&r.back?`<a class="btn hl" href="${r.back}">Lire le résumé</a>`:'<a class="btn pri" href="#accueil">Accueil</a>'}<a class="btn" href="#progres">Mes progrès</a></div></div>
  ${r.errs.length?'<h2>À retenir de cette séance</h2>'+r.errs.slice(0,12).map(it=>`<div class="card" style="margin-bottom:10px;padding:14px 18px"><span class="qkind">${esc(SM[it.s].n)}</span><div>${itemSummary(it)}</div></div>`).join(''):''}</div></section>`;renderMe()}
@@ -1115,7 +1107,7 @@ function sessionIntro(){
  <p class="lead">L’algorithme choisit pour toi : les notions que tu es sur le point d’oublier, puis des nouvelles. Les matières sont mélangées et chaque erreur revient jusqu’à ce que tu la réussisses.</p>
  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><b>${Math.min(due,ST.set.maxRev)}</b><span>à revoir</span></div><div class="stat"><b>${nNew}</b><span>nouvelles</span></div><div class="stat"><b>≈ ${mins} min</b><span>durée estimée</span></div></div>
  ${!act.length?`<div class="pair" style="margin-top:18px"><span>Aucun chapitre commencé. Ouvre une fiche, ou fixe ton prochain DS dans <b>Planning</b> pour que la séance sache quoi t’apprendre.</span><a class="btn hl" href="#plan">Planning</a></div>`:''}
- ${p&&p.days>=0?`<p style="margin-top:14px">📅 <b>${esc(p.name||'DS')}</b> dans <b>${p.days} jour${p.days>1?'s':''}</b> · ${p.chs.length} chapitres au programme.</p>`:''}
+ ${readyBar(readiness())}
  <div class="row" style="margin-top:18px"><button class="btn hl" id="sgo" ${due+nNew?'':'disabled'}>Commencer</button><a class="btn ghost" href="#plan">Réglages</a></div>
  ${!due&&!nNew&&act.length?'<p class="hint" style="margin-top:12px">Tout est à jour ! Tu peux faire un rappel libre, des exercices ou augmenter les nouvelles notions par jour dans Planning.</p>':''}</div></div></section>`}
 function chapterRevise(id,kind){const its=itemsOfCh(id);let list;
@@ -1135,23 +1127,26 @@ function freeRecall(id){const c=CHM[id];if(!c)return;const s=SM[c.s];FR={id,t0:D
  clearInterval(window._fr);window._fr=setInterval(()=>{const l=Math.max(0,300-(Date.now()-FR.t0)/1000),el=$('#frt');if(!el)return clearInterval(window._fr);el.textContent=Math.floor(l/60)+':'+String(Math.floor(l%60)).padStart(2,'0');el.classList.toggle('low',l<30);if(l<=0){clearInterval(window._fr);el.textContent='Temps !'}},500);
  $('#frdone').onclick=()=>{clearInterval(window._fr);const txt=nz(tx.value);
   const pts=[...c.key.map(k=>({t:'k',l:k})),...c.defs.map((d,i)=>({t:'d',l:d[0],i}))];
-  const GENW=new Set(['adresse','notation','couche','classe','reseau','logique','locale','bail','reservation','base','donnees','type','mode','cle','table','service']);const tw=' '+txt+' ';const auto=p=>{if(p.t!=='d')return false;if(alts(p.l).some(a=>a.length>2&&tw.includes(a.length<5?' '+a+' ':a)))return true;const ws=nz(p.l.replace(/\(.*?\)/g,'')).split(' ').filter(w=>w.length>=3&&!['des','les','une','par','pour','sur','avec'].includes(w)&&!GENW.has(w));return ws.length>0&&ws.every(w=>tw.includes(w.length<5?' '+w+' ':w))};
+  const STOPW=new Set(['les','des','une','par','pour','sur','avec','dans','qui','que','est','sont','pas','plus','aux','son','ses','leur','entre','chaque','tout','tous','cette','etre','avoir','fait','faire','comme','mais','donc','alors','elle','ils','on','the']);
+  const stem=w=>w.replace(/eaux$/,'eau').replace(/aux$/,'al').replace(/[sx]$/,'').replace(/e+$/,'');const W=s=>nz(s).replace(/-/g,' ').split(' ').filter(w=>w.length>=3&&!STOPW.has(w)).map(stem);const TW=new Set(W(tx.value));
+  const keyHit=k=>{const ws=[...new Set(W(k).filter(w=>w.length>=4))];if(!ws.length)return false;const hit=ws.filter(w=>TW.has(w)).length;return hit>=Math.min(ws.length,Math.max(2,Math.ceil(ws.length*.5)))};
+  const GENW=new Set(['notation'].map(stem));const tw=' '+txt+' ';const auto=p=>{if(p.t==='k')return keyHit(p.l);if(alts(p.l).some(a=>{if(a.split(' ').some(t=>t.length<3&&!STOPW.has(t)&&!['de','du','la','le','et','d','l'].includes(t)))return tw.includes(' '+a+' ');const ws=W(a);const sig=ws.filter(w=>!GENW.has(stem(w))&&!GENW.has(w));const need=sig.length?sig:ws;return need.length&&need.every(w=>TW.has(w))}))return true;return false};
   $('#main').querySelector('.card').innerHTML=`<div class="qtop"><span class="chip" style="background:${s.c};color:#fff">Rappel libre</span><span id="frpct"></span></div>
   <h1 style="font-size:clamp(24px,3vw,30px)">Qu’avais-tu retrouvé ?</h1><p class="lead">Coche ce que tu avais écrit (même avec d’autres mots). Les notions cochées automatiquement apparaissent dans ton texte. Les oubliés seront programmés en révision dès aujourd’hui.</p>
   <details style="margin:12px 0"><summary class="hint" style="cursor:pointer">Revoir mon texte</summary><div class="out">${esc(tx.value)||'(vide)'}</div></details>
-  <h3>L’essentiel</h3><div class="chk">${pts.filter(p=>p.t==='k').map((p,j)=>`<label><input type="checkbox" data-p="k${j}"> ${esc(p.l)}</label>`).join('')}</div>
+  <h3>L’essentiel</h3><div class="chk">${pts.filter(p=>p.t==='k').map((p,j)=>`<label><input type="checkbox" data-p="k${j}" ${auto(p)?'checked':''}> ${esc(p.l)}</label>`).join('')}</div>
   <h3>Les notions</h3><div class="chk two">${pts.filter(p=>p.t==='d').map(p=>`<label><input type="checkbox" data-p="d${p.i}" ${auto(p)?'checked':''}> ${esc(p.l)}</label>`).join('')}</div>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn pri" id="frsave">Enregistrer</button></div>`;
   const upd=()=>{const all=$$('.chk input'),on=all.filter(x=>x.checked).length;$('#frpct').innerHTML=`<b>${Math.round(100*on/all.length)} %</b> retrouvé`};$$('.chk input').forEach(x=>x.onchange=upd);upd();
   $('#frsave').onclick=()=>{const all=$$('.chk input'),on=all.filter(x=>x.checked).length,pct=Math.round(100*on/all.length);ST.free=ST.free||{};ST.free[id]=[today(),pct];
    const now=Date.now();all.filter(x=>!x.checked&&x.dataset.p[0]==='d').forEach(x=>{const iid='c:'+id+':'+x.dataset.p.slice(1);const st=ST.fs[iid];if(st)st[2]=Math.min(st[2],now)});
-   gain(20,'Rappel libre enregistré : +20 XP');save();
-   $('#main').querySelector('.card').innerHTML=`<p class="qkind">Rappel libre · ${esc(c.t)}</p><div class="big">${pct} %</div><p class="qq" style="margin-top:10px">${pct>=75?'Très solide : ta mémoire tient la structure du chapitre.':pct>=40?'Bonne base. Les oublis sont programmés en révision.':'Normal au début ! Relis le résumé, puis refais ce rappel dans 2 ou 3 jours.'}</p><div class="row"><a class="btn hl" href="#c-${id}">Revoir le résumé</a><button class="btn" data-rv-ch="${id}">Réviser ce chapitre</button></div>`}}}
+   gain(Math.round(5+pct/5),'Rappel libre enregistré');save();
+   $('#main').querySelector('.card').innerHTML=`<p class="qkind">Rappel libre · ${esc(c.t)}</p><div class="big">${pct} %</div><p class="qq" style="margin-top:10px">${pct>=75?'Excellent : ta mémoire tient déjà la structure du chapitre.':pct>=40?'Belle base ! Ce que tu as oublié est programmé dans tes prochaines séances.':'Bon début : chaque rappel renforce ta mémoire, même incomplet. Relis le résumé et refais-le dans 2 ou 3 jours, tu verras la différence.'}</p><div class="row"><a class="btn hl" href="#c-${id}">Revoir le résumé</a><button class="btn" data-rv-ch="${id}">Réviser ce chapitre</button></div>`}}}
 /* ---------- planning ---------- */
 function planView(){const p=ST.plan||{};const pi=planInfo();
  return `<section class="band"><div class="wrap"><h1>Planning et réglages</h1><p class="lead">Indique ton prochain DS et les chapitres au programme : chaque jour, la séance répartira les nouvelles notions pour que tout soit vu au moins 2 fois avant l’épreuve.</p>
  <div class="card" style="margin-top:20px"><div class="row" style="align-items:flex-end"><label class="fld" style="flex:2"><span>Nom de l’évaluation</span><input class="field" id="pn" value="${esc(p.name||'')}" placeholder="ex : DS2 Réseaux"></label><label class="fld" style="flex:1"><span>Date</span><input class="field" id="pd" type="date" value="${esc(p.date||'')}"></label></div>
- ${pi&&pi.days>=0?`<p>⏳ <b>${pi.days} jour${pi.days>1?'s':''}</b> avant l’épreuve · environ <b>${newQuota()+((ST.ds[today()]||{}).nw||0)}</b> nouvelles notions par jour.</p>`:''}
+ ${pi&&pi.days>=0?`<p>⏳ <b>${pi.days} jour${pi.days>1?'s':''}</b> avant l’épreuve · environ <b>${newQuota()+((ST.ds[today()]||{}).nw||0)}</b> nouvelles notions par jour.</p>${readyBar(readiness())}`:''}
  <span class="fl-l">Chapitres au programme</span>${SUBJ.filter(s=>chapsOf(s.id).length).map(s=>`<div class="plg"><b style="color:${s.c}">${esc(s.n)}</b><div class="pick" style="margin:6px 0 10px">${chapsOf(s.id).map(c=>`<label><input type="checkbox" class="pch" value="${c.id}" ${(p.chs||[]).includes(c.id)?'checked':''}>${esc(c.t.replace(/^.*? · /,''))} <small>${chapMastery(c.id)} %</small></label>`).join('')}</div></div>`).join('')}
  <div class="row"><button class="btn pri" id="psave">Enregistrer le planning</button>${p.date?'<button class="btn ghost" id="pclear">Effacer</button>':''}</div></div>
  <div class="card" style="margin-top:18px"><h2 style="margin-top:0">Réglages de l’algorithme</h2>
@@ -1169,16 +1164,18 @@ function progressView(){
  const weeks=15,start=new Date();start.setHours(0,0,0,0);start.setDate(start.getDate()-(weeks*7-1)-((start.getDay()+6)%7)+((new Date().getDay()+6)%7));
  const cells=[];for(let i=0;i<weeks*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');const x=ST.days[k]||0;cells.push(`<i title="${k} : ${x} XP" class="h${x?Math.min(4,1+Math.floor(x/40)):0}${d>new Date()?' fut':''}"></i>`)}
  const cal=[['sure','Sûr·e'],['hes','Hésitant·e'],['guess','Au hasard']].map(([k,l])=>{const c=ST.cal[k]||[0,0];return{l,n:c[0],p:c[0]?Math.round(100*c[1]/c[0]):null}});
- const sureP=cal[0].p;const calMsg=cal[0].n<10?'Réponds encore un peu en indiquant ta confiance pour voir ta calibration.':sureP>=90?'Quand tu es sûr·e, tu as raison : bonne calibration.':sureP>=75?'Tu es parfois trop sûr·e de toi : relis les « erreurs avec certitude ».':'Attention : quand tu te dis sûr·e, tu te trompes souvent. Revois tes pièges personnels ci-dessous.';
+ const sureP=cal[0].p;const calMsg=cal[0].n<10?'Réponds encore un peu en indiquant ta confiance pour voir ta calibration.':sureP>=90?'Quand tu es sûr·e, tu as raison : très bonne calibration.':sureP>=75?'Bonne calibration. Quelques notions te paraissent acquises alors qu’elles ne le sont pas encore : elles sont listées ci-dessous.':'Certaines notions te paraissent acquises mais ne le sont pas encore. Ce n’est pas grave, c’est justement ce que ce tableau sert à repérer : révise la liste ci-dessous.';
  const chs=CH.map(c=>({c,m:chapMastery(c.id),st:itemsOfCh(c.id).some(it=>ST.fs[it.id])})).filter(x=>x.st).sort((a,b)=>a.m-b.m).slice(0,6);
  const traps=(ST.traps||[]).map(id=>ITEMS[id]).filter(Boolean).slice(0,10);
+ const T=tiers(ITEMLIST.filter(it=>it.t!=='g')),tp=x=>Math.round(100*x/Math.max(1,T.total));const rd=readiness();
  return `<section class="band"><div class="wrap"><h1>Mes progrès</h1>
- <div class="stats"><div class="stat"><b>${mast}</b><span>maîtrisés (mémoire ≥ 3 semaines)</span></div><div class="stat"><b>${learning}</b><span>en cours d’apprentissage</span></div><div class="stat"><b>${due}</b><span>à revoir maintenant</span></div><div class="stat"><b>${n30?Math.round(100*ok30/n30)+' %':'—'}</b><span>réussite en révision (30 j)</span></div></div>
+ <div class="card" style="margin-top:12px"><div class="tiers"><div><b>${T.seen}</b><span>notions vues sur ${T.total}</span></div><div class="t2"><b>${T.learn}</b><span>en cours (mémoire &lt; 1 semaine)</span></div><div class="t3"><b>${T.solid}</b><span>solides (≥ 1 semaine)</span></div><div class="t4"><b>${T.mast}</b><span>maîtrisées (≥ 3 semaines)</span></div></div><div class="tbar"><i class="t2" style="width:${tp(T.learn)}%"></i><i class="t3" style="width:${tp(T.solid)}%"></i><i class="t4" style="width:${tp(T.mast)}%"></i></div>${readyBar(rd)}</div>
+ <div class="stats" style="margin-top:18px"><div class="stat"><b>${streak()}</b><span>jours de suite</span></div><div class="stat"><b>${Object.keys(ST.days).length}</b><span>jours de révision au total</span></div><div class="stat"><b>${due}</b><span>à revoir maintenant</span></div><div class="stat"><b>${n30?Math.round(100*ok30/n30)+' %':'—'}</b><span>réussite en révision (30 j)</span></div></div>
  <div class="pgrid"><div class="card"><h2 style="margin-top:0">Régularité</h2><div class="heat">${cells.join('')}</div><p class="hint">Chaque case = un jour. Plusieurs petites séances espacées valent bien mieux qu’une grosse la veille.</p></div>
  <div class="card"><h2 style="margin-top:0">Révisions des 7 prochains jours</h2><div class="fc">${fc.map((n,k)=>`<div><span>${n}</span><i style="height:${Math.round(100*n/fmax)}%"></i><small>${k===0?'Auj.':['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][(new Date(now+k*DAY).getDay()+6)%7]}</small></div>`).join('')}</div></div>
  <div class="card"><h2 style="margin-top:0">Calibration</h2><table class="mini"><thead><tr><th>Quand tu réponds…</th><th>Réponses</th><th>Justes</th></tr></thead><tbody>${cal.map(c=>`<tr><td>${c.l}</td><td>${c.n}</td><td><b>${c.p==null?'—':c.p+' %'}</b></td></tr>`).join('')}</tbody></table><p class="hint">${calMsg}</p></div>
  <div class="card"><h2 style="margin-top:0">Chapitres les plus fragiles</h2>${chs.length?chs.map(x=>`<a class="wk" href="#c-${x.c.id}" style="--c:${SM[x.c.s].c}"><span>${esc(x.c.t)}</span><div class="meter"><i style="width:${x.m}%"></i></div><b>${x.m} %</b></a>`).join(''):'<p class="hint">Commence une séance pour voir apparaître tes chapitres.</p>'}</div></div>
- ${traps.length?`<h2>Mes pièges personnels <small class="hint">(erreurs faites en étant sûr·e)</small></h2><div class="card">${traps.map(it=>`<div class="trapi">${itemSummary(it)}</div>`).join('')}<button class="btn hl" id="trapgo" style="margin-top:12px">Réviser mes pièges</button></div>`:''}
+ ${traps.length?`<h2>À surveiller <small class="hint">(notions que tu pensais savoir)</small></h2><div class="card">${traps.map(it=>`<div class="trapi">${itemSummary(it)}</div>`).join('')}<button class="btn hl" id="trapgo" style="margin-top:12px">Réviser ces notions</button></div>`:''}
  </div></section>`}
 /* ---------- méthode ---------- */
 function methodView(){const M=[
@@ -1187,7 +1184,7 @@ function methodView(){const M=[
  ['Réapprendre jusqu’à réussir','Très efficace','Une notion ratée revient dans la même séance jusqu’à ce que tu la trouves, puis lors de séances espacées (réapprentissage successif).','« À reprendre » dans les séances.'],
  ['Mélanger les sujets','Utilité moyenne, gros effet en calcul','Alterner matières et types d’exercices oblige à reconnaître quelle méthode utiliser, comme le jour du DS. Ça paraît plus dur… et c’est pour ça que ça marche.','Séance du jour (matières alternées), calculs mélangés.'],
  ['Se tester avant d’apprendre','Prometteur','Essayer de répondre avant d’avoir lu (même en se trompant) rend la lecture qui suit plus efficace.','« Prétest » au début de chaque chapitre.'],
- ['Indiquer sa confiance','Métacognition','Dire « sûr / hésitant / au hasard » t’aide à repérer ce que tu crois savoir. Les erreurs faites avec certitude, une fois corrigées, sont souvent les mieux retenues.','Boutons de validation, page Progrès (calibration et pièges).'],
+ ['Indiquer sa confiance','Métacognition','Dire « sûr / hésitant / au hasard » t’aide à repérer ce que tu crois savoir. Les erreurs faites avec certitude, une fois corrigées, sont souvent les mieux retenues.','Boutons de validation, page Mes progrès (calibration et notions à surveiller).'],
  ['Se demander « pourquoi ? »','Utilité moyenne','Expliquer pourquoi un fait est vrai le relie à ce que tu sais déjà et le rend plus solide qu’un simple par cœur.','Questions « Pourquoi ? » dans chaque chapitre.'],
  ['Rappel libre','Très efficace','Écrire de mémoire tout ce qu’on sait d’un chapitre, puis comparer : on reconstruit la structure du cours.','« Rappel libre » dans chaque chapitre.'],
  ['Exemples résolus puis estompés','Pour les débutants','Pour un calcul nouveau, étudier un exemple résolu est plus efficace que chercher seul ; ensuite on retire les étapes une à une.','Mode guidé des calculs (IP, sous-réseaux, binaire, disponibilité).']];
@@ -1196,13 +1193,195 @@ function methodView(){const M=[
  <div class="card" style="margin-top:18px"><h2 style="margin-top:0">Ta routine idéale</h2><ol><li><b>Chaque jour, 10 à 20 min</b> : la Séance du jour (elle gère tout).</li><li><b>Nouveau chapitre</b> : Prétest → lire le Résumé → Questions « Pourquoi ? ».</li><li><b>2–3 jours après</b> : Rappel libre du chapitre.</li><li><b>Calculs</b> : mode guidé au début, puis calculs mélangés.</li><li><b>Une semaine avant le DS</b> : renseigne-le dans Planning, fais un examen blanc et les cas pratiques.</li></ol></div>
  <p class="hint">Sources : Dunlosky et al. (2013) ; Karpicke &amp; Blunt (2011) ; Rawson &amp; Dunlosky (successive relearning) ; Rohrer et al. (2020) ; Pan &amp; Sana (2021) ; Butterfield &amp; Metcalfe (2001) ; Renkl &amp; Atkinson (fading) ; algorithme FSRS (Ye, 2022).</p></div></section>`}
 
+/* =====================================================================
+   V3 — paliers de progression, séance du jour, tests, épreuve type DS,
+   signalements, statistiques (Supabase) et tableau de bord admin
+   ===================================================================== */
+const SOLID_S=7;
+function tiers(list){const r={seen:0,learn:0,solid:0,mast:0,total:list.length};list.forEach(it=>{const st=ST.fs[it.id||it];if(!st)return;r.seen++;if(st[0]>=MASTER_S)r.mast++;else if(st[0]>=SOLID_S)r.solid++;else r.learn++});return r}
+function readiness(){const p=planInfo();if(!p||p.days<0||!p.chs||!p.chs.length)return null;const its=ITEMLIST.filter(it=>p.chs.includes(it.ch)&&it.t!=='g');if(!its.length)return null;
+ const ok=its.filter(it=>{const st=ST.fs[it.id];return st&&st[4]>=2&&retr(it.id)>=.8}).length;return{...p,pct:Math.round(100*ok/its.length),ok,n:its.length}}
+function sessInfo(){const now=Date.now(),act=activeChapters();const due=ITEMLIST.filter(it=>isDue(it.id,now)).length;const avail=ITEMLIST.filter(it=>act.includes(it.ch)&&!ST.fs[it.id]&&it.t!=='g').length;const nNew=Math.min(newQuota(),avail);const dueS=Math.min(due,ST.set.maxRev);
+ return{due,dueS,nNew,act,mins:Math.max(2,Math.round(dueS*.35+nNew*.6)),done:!!(ST.sdone||{})[today()]||(!dueS&&!nNew&&Object.keys(ST.fs).length>0)}}
+const readyBar=r=>r?`<div class="ready"><div class="row" style="justify-content:space-between;gap:8px"><span>📅 <b>${esc(r.name||'DS')}</b> dans <b>${r.days} j</b></span><span>Prêt·e : <b>${r.pct} %</b></span></div><div class="meter"><i style="width:${r.pct}%"></i></div><small>${r.ok} notions sur ${r.n} revues au moins 2 fois et encore bien retenues</small></div>`:'';
+/* ---------- accueil ---------- */
+function home(){
+ const st=streak(),si=sessInfo(),rd=readiness(),cards=tiers(CARDS);const ds=Object.values(ST.ds||{});const n30=ds.reduce((a,v)=>a+v.n,0),ok30=ds.reduce((a,v)=>a+v.ok,0);
+ const lastCh=ST.lastCh&&CHM[ST.lastCh];
+ const M=(href,t,p,n,col,i)=>`<a class="mode" href="#${href}" style="--mc:${col}">${ico(i,96)}<h3>${t}</h3><p>${p}</p><span class="n">${n}</span></a>`;
+ return `<section class="band"><div class="wrap">
+ <div class="todayc ${si.done?'done':''}"><div><span class="qkind">Aujourd’hui</span><h1>${si.done?'Séance du jour terminée ✓':'Ta séance du jour'}</h1>
+  <p>${si.done?'Bravo, ta mémoire est à jour. Tu peux continuer si tu veux.':!si.act.length?'Ouvre une fiche ou fixe ton prochain DS pour commencer.':`<b>${si.dueS}</b> à revoir · <b>${si.nNew}</b> nouvelle${si.nNew>1?'s':''} · ≈ ${si.mins} min`}</p>${readyBar(rd)}</div>
+  <a class="btn ${si.done?'':'hl'} bigb" href="${si.act.length||si.dueS?'#session':'#fiches'}">${si.done?'Continuer':si.act.length||si.dueS?'Commencer':'Voir les fiches'}</a></div>
+ <div class="hero2"><div class="bit sm"><div class="bubble">${esc(bitLine())}</div>${bitSVG(si.done?'happy':'')}</div>
+ <div class="stats">
+  <div class="stat"><b>🔥 ${st}</b><span>jour${st>1?'s':''} de suite</span></div>
+  <div class="stat"><b>${cards.seen}</b><span>notions vues</span></div>
+  <div class="stat"><b>${cards.solid+cards.mast}</b><span>solides (≥ 1 semaine)</span></div>
+  <div class="stat"><b>${n30?Math.round(100*ok30/n30)+' %':'—'}</b><span>bonnes réponses</span></div></div></div>
+ ${lastCh?`<div class="pair" style="margin-top:18px"><span>Reprendre : <b>${esc(lastCh.t)}</b></span><a class="btn" href="#c-${lastCh.id}">Continuer</a></div>`:''}
+ <h2>Choisis ton entraînement</h2>
+ <div class="modes">
+ ${M('fiches','Fiches résumé','Chaque cours résumé, avec prétest, questions « Pourquoi ? » et rappel libre.',CH.length+' chapitres','#2f6fe4','fiche')}
+ ${M('entrainement','S’entraîner','Calculs guidés, cas pratiques corrigés, SQL, ordonner, classer, textes à trous.',(EXS.length+Object.keys(GEN).length)+' exercices','#19a55b','tools2')}
+ ${M('cartes','Flashcards','Retourne, réponds de tête, note-toi : chaque carte revient au bon moment.',CARDS.length+' cartes','#e2701b','cards')}
+ ${M('tests','Tests','Épreuve type DS sur 20, examen QCM, quiz et sprint vrai/faux.','4 formats','#d63447','exam')}
+ </div>
+ <h2>Ma progression par matière</h2>
+ <div class="subj">${SUBJ.filter(s=>chapsOf(s.id).length).map(s=>{const cs=chapsOf(s.id);const m=Math.round(cs.reduce((a,c)=>a+chapProgress(c.id),0)/cs.length);return `<a class="divider" href="#fiches" data-fs="${s.id}" style="--c:${s.c}" data-tab="${esc(s.tab)}"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="mrow"><span>${cs.length} fiches · ${CARDS.filter(c=>c.s===s.id).length} notions</span><span>${m} %</span></div><div class="meter"><i style="width:${m}%"></i></div></a>`}).join('')}</div>
+ <p style="margin-top:26px;color:var(--muted);font-size:14.5px">Tes cours complets sont dans <a href="#cours">Mes cours</a>. Ta progression est enregistrée dans ce navigateur. <a href="#methode">Comment ça marche ?</a></p>
+ </div></section>`}
+function bitLine(){const si=sessInfo(),h=new Date().getHours(),st=streak();
+ if(!Object.keys(ST.fs).length&&!ST.xp)return'Salut ! Moi c’est Bit. Ouvre une fiche et fais son prétest pour démarrer.';
+ if(!si.done&&si.dueS)return si.dueS>=10?`${si.dueS} notions sont sur le point de s’envoler. 10 minutes de séance et c’est réglé !`:`Encore ${si.dueS} notion${si.dueS>1?'s':''} à revoir. On s’y met ?`;
+ if(!si.done&&si.nNew)return`${si.nNew} nouvelles notions t’attendent dans la séance du jour.`;
+ if(st>=3)return`Séance faite et ${st} jours d’affilée ! Si tu veux jouer : un petit sprint ?`;
+ if(h>=21)return'Séance faite. Le cerveau range tout pendant la nuit, bonne soirée !';
+ return'Séance du jour faite ! Pour aller plus loin : un sprint ou un exercice.'}
+/* ---------- page Tests ---------- */
+function testsView(){const ep=ST.best.ep||{};const bestEp=Object.values(ep).length?Math.max(...Object.values(ep)):null;
+ const T=(href,t,p,n,col,i)=>`<a class="mode" href="#${href}" style="--mc:${col}">${ico(i,96)}<h3>${t}</h3><p>${p}</p><span class="n">${n}</span></a>`;
+ return `<section class="band"><div class="wrap"><h1>Tests</h1><p class="lead">Pour vérifier où tu en es. Pour apprendre au quotidien, la Séance du jour reste le plus efficace.</p>
+ <div class="modes" style="margin-top:22px">
+ ${T('epreuve','Épreuve type DS','45 min, une matière : QCM, calculs, SQL et cas pratique rédigé. Note sur 20 et correction détaillée.',bestEp!=null?'Meilleure note : '+String(bestEp).replace('.',',')+'/20':'Conditions réelles','#5a52d6','exam')}
+ ${T('examen','Examen QCM rapide','20 questions toutes matières, 20 minutes, correction à la fin.',ST.best.exam!=null?'Meilleure note : '+String(ST.best.exam).replace('.',',')+'/20':'20 min','#2f6fe4','exam')}
+ ${T('quiz','Quiz','Compose ton quiz : matières, types de questions, nombre.',allQ().length+' questions','#d63447','quiz')}
+ ${T('sprint','Sprint vrai/faux','60 secondes, un maximum de bonnes réponses.',ST.best.sprint?'Record : '+ST.best.sprint:'Pas encore de record','#0f8f86','sprint')}
+ </div></div></section>`}
+/* ---------- épreuve type DS ---------- */
+let EP=null;
+const genFieldOk=(a,v,tol)=>{let g=nrm(v)===nrm(a);if(!g&&tol){g=Math.abs(parseFloat(nrm(v))-parseFloat(nrm(a)))<=tol}if(!g&&String(a).startsWith('/'))g=nrm('/'+String(v).replace('/',''))===nrm(a);return g};
+const sqlN=s=>norm(String(s)).replace(/;/g,' ').replace(/\s*([(),=<>*])\s*/g,'$1').replace(/\s+/g,' ').trim();
+function epreuveIntro(){const subs=SUBJ.filter(s=>chapsOf(s.id).length);const sel=ST.epSel&&SM[ST.epSel]?ST.epSel:subs[0].id;const ep=ST.best.ep||{};
+ return `<section class="band"><div class="narrow"><div class="crumbs"><a href="#tests">Tests</a></div><div class="card"><h1>Épreuve type DS</h1>
+ <p class="lead">45 minutes, comme en vrai : QCM, calculs, requêtes SQL et cas pratique à rédiger. Pas de correction pendant l’épreuve. À la fin, la note sur 20 et une correction détaillée ; pour les réponses rédigées, tu compares avec le corrigé et tu t’attribues les points.</p>
+ <span class="fl-l">Matière</span><div class="pick" id="eps">${subs.map(s=>`<label><input type="radio" name="eps" value="${s.id}" ${s.id===sel?'checked':''}>${esc(s.n)}${ep[s.id]!=null?` <small>${String(ep[s.id]).replace('.',',')}/20</small>`:''}</label>`).join('')}</div>
+ <p class="hint" id="epcomp"></p><div class="row" style="margin-top:12px"><button class="btn hl" id="epgo">Commencer l’épreuve</button></div></div></div></section>`}
+function epBuild(s){const parts=[];
+ const qs=pickN(allQ({s:[s],types:['def','vf','cours','prof']}),8).map(g=>g());if(qs.length)parts.push({t:'QCM',pts:1,items:qs.map(q=>({k:'q',q}))});
+ const gens=shuffle(Object.keys(GEN).filter(k=>GEN[k].s===s)).slice(0,3);if(gens.length)parts.push({t:'Calculs',pts:2,items:gens.map(k=>({k:'g',g:k,inst:GEN[k].f()}))});
+ const sq=pickN(EXS.filter(e=>e.type==='sql'&&e.s===s),2);if(sq.length)parts.push({t:'Requêtes SQL',pts:2,items:sq.map(e=>({k:'s',e}))});
+ const cas=pickN(EXS.filter(e=>e.type==='cas'&&e.s===s),1)[0];
+ if(cas)parts.push({t:'Cas pratique : '+cas.t,pts:2,ctx:cas.ctx,items:cas.qs.map(x=>({k:'w',q:x[0],a:x[1]}))});
+ else{const ws=pickN(chapsOf(s).flatMap(c=>(c.why||[]).map((w,i)=>({q:w[0],a:w[1],keys:(c.whyk||[])[i]}))),3);if(ws.length)parts.push({t:'Questions de cours (rédiger)',pts:2,items:ws.map(w=>({k:'w',...w}))})}
+ return parts}
+function epDescribe(s){const p=epBuild(s);return 'Au programme : '+p.map(x=>x.items.length+' '+(x.t.startsWith('Cas')?'questions de cas pratique':x.t.toLowerCase())).join(' · ')+'.'}
+function startEpreuve(s){ST.epSel=s;save();EP={s,parts:epBuild(s),t0:Date.now(),limit:45*60,done:false};drawEpreuve();clearInterval(window._ep);window._ep=setInterval(()=>{if(!EP||EP.done)return clearInterval(window._ep);const l=Math.max(0,EP.limit-(Date.now()-EP.t0)/1000),el=$('#eptimer');if(el){el.textContent=Math.floor(l/60)+':'+String(Math.floor(l%60)).padStart(2,'0');el.classList.toggle('low',l<300)}if(l<=0){clearInterval(window._ep);toast('Temps écoulé : copie ramassée');epCorrect()}},500)}
+function drawEpreuve(){const s=SM[EP.s];let n=0;
+ $('#main').innerHTML=`<div class="epbar"><span><b>Épreuve type DS</b> · ${esc(s.n)}</span><span class="timer" id="eptimer">45:00</span><button class="btn pri" id="epsub">Rendre ma copie</button></div>
+ <section class="band"><div class="narrow">${EP.parts.map((p,pi)=>`<div class="card eppart" style="--c:${s.c}"><h2 style="margin-top:0">Partie ${pi+1} · ${esc(p.t)} <small class="hint">(${p.items.length*p.pts} pts)</small></h2>${p.ctx?`<div class="ctx">${mdl(p.ctx)}</div>`:''}
+ ${p.items.map((it,ii)=>{n++;const id=pi+'-'+ii;
+  if(it.k==='q'){const q=it.q,multi=q.a.length>1;return `<div class="epq"><p class="qkind" style="margin:0 0 2px">${esc(q.kind||'')}</p><p class="qq sm">${n}. ${fmt(q.q)}${multi?' <small class="hint">(plusieurs réponses)</small>':''}</p><div class="epopts">${q.o.map((o,oi)=>`<label><input type="${multi?'checkbox':'radio'}" name="q${id}" value="${oi}"> <span>${fmt(o)}</span></label>`).join('')}</div></div>`}
+  if(it.k==='g'){const x=it.inst;return `<div class="epq"><p class="qq sm">${n}. ${x.q}</p><div class="row" style="align-items:flex-end">${x.a.map((a,ai)=>a[2]?`<label class="fld" style="flex:1"><span>${esc(a[0])}</span><select class="field" data-ep="${id}-${ai}"><option value="">…</option>${a[2].map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`:`<label class="fld" style="flex:1"><span>${esc(a[0])}</span><input class="field" data-ep="${id}-${ai}" autocomplete="off"></label>`).join('')}</div></div>`}
+  if(it.k==='s')return `<div class="epq"><p class="qq sm">${n}. ${esc(it.e.c)}</p><p class="hint" style="margin:0 0 6px">Schéma : ${esc(it.e.schema||'')}</p><textarea class="field mono" rows="3" data-ep="${id}" placeholder="SELECT …"></textarea></div>`;
+  return `<div class="epq"><p class="qq sm">${n}. ${mdl(it.q)}</p><textarea class="field" rows="4" data-ep="${id}" placeholder="Ta réponse rédigée…"></textarea></div>`}).join('')}</div>`).join('')}
+ <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn hl" id="epsub2">Rendre ma copie</button></div></div></section>`;
+ const sub=()=>{const empty=$$('[data-ep]').filter(x=>!x.value.trim()).length+EP.parts.flatMap((p,pi)=>p.items.map((it,ii)=>it.k==='q'&&!$$(`[name="q${pi}-${ii}"]:checked`).length)).filter(Boolean).length;if(empty&&!confirmInline(empty))return;epCorrect()};
+ $('#epsub').onclick=sub;$('#epsub2').onclick=sub;scrollTo(0,0)}
+function confirmInline(n){const b=$('#epsub');if(b.dataset.c){return true}b.dataset.c=1;b.textContent=`${n} sans réponse : confirmer ?`;$('#epsub2').textContent=b.textContent;$('#epsub2').onclick=()=>epCorrect();setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent='Rendre ma copie'}},4000);return false}
+function epCorrect(){if(!EP||EP.done)return;EP.done=true;clearInterval(window._ep);const s=SM[EP.s];let auto=0,tot=0,n=0;const self=[];
+ const out=EP.parts.map((p,pi)=>`<div class="card eppart" style="--c:${s.c}"><h2 style="margin-top:0">Partie ${pi+1} · ${esc(p.t)}</h2>${p.items.map((it,ii)=>{n++;const id=pi+'-'+ii;tot+=p.pts;
+  if(it.k==='q'){const q=it.q;const sel=$$(`[name="q${id}"]:checked`).map(x=>+x.value);const ok=sel.length===q.a.length&&q.a.every(a=>sel.includes(a));if(ok)auto+=p.pts;TEL.ans(q.s,ok);
+   return `<div class="epc ${ok?'ok':'ko'}"><b>${n}. ${ok?'✓':'✗'}</b> ${fmt(q.q)}<div>Réponse : <b>${q.a.map(i=>fmt(q.o[i])).join(' · ')}</b>${!ok&&sel.length?` <span class="hint">(tu as mis : ${sel.map(i=>fmt(q.o[i])).join(' · ')})</span>`:''}${q.e?`<div class="hint">${esc(q.e)}</div>`:''}</div></div>`}
+  if(it.k==='g'){const x=it.inst;const ok=x.a.every((a,ai)=>{const el=$(`[data-ep="${id}-${ai}"]`);return el&&genFieldOk(a[1],el.value,x.tol)});if(ok)auto+=p.pts;TEL.ans(EP.s,ok);
+   return `<div class="epc ${ok?'ok':'ko'}"><b>${n}. ${ok?'✓':'✗'}</b> ${x.q}<div>${esc(x.sol)}</div>${x.st?`<ol class="hint" style="margin:6px 0 0">${x.st.map(z=>`<li>${esc(z[0])} : <b>${esc(z[1])}</b></li>`).join('')}</ol>`:''}</div>`}
+  if(it.k==='s'){const v=$(`[data-ep="${id}"]`).value;const ok=!!v.trim()&&sqlN(v)===sqlN(it.e.lines.join(' '));if(ok){auto+=p.pts;TEL.ans(EP.s,true)}else self.push({id,max:p.pts,s:EP.s});
+   return `<div class="epc ${ok?'ok':''}"><b>${n}. ${ok?'✓ identique au corrigé':'À comparer'}</b> ${esc(it.e.c)}<div class="cols2"><div><small class="hint">Ta requête</small><pre>${esc(v)||'(vide)'}</pre></div><div><small class="hint">Corrigé</small><pre>${esc(it.e.lines.join('\n'))}</pre></div></div>${ok?'':selfPts(id,p.pts)}</div>`}
+  const v=$(`[data-ep="${id}"]`).value;self.push({id,max:p.pts,s:EP.s});
+  return `<div class="epc"><b>${n}.</b> ${mdl(it.q)}<div class="cols2"><div><small class="hint">Ta réponse</small><div class="out">${esc(v)||'(vide)'}</div></div><div><small class="hint">Corrigé</small><div class="out">${mdl(it.a)}</div></div></div>${it.keys?`<p class="hint" style="margin:6px 0 0">Points attendus : ${it.keys.map(esc).join(' · ')}</p>`:''}${selfPts(id,p.pts)}</div>`}).join('')}</div>`).join('');
+ EP.auto=auto;EP.tot=tot;EP.self=self;
+ $('#main').innerHTML=`<section class="band"><div class="narrow"><div class="card" id="epres"><p class="qkind">Épreuve type DS · ${esc(s.n)} · correction</p>
+ <p>Partie corrigée automatiquement : <b>${auto} / ${tot-self.reduce((a,x)=>a+x.max,0)} pts</b>.${self.length?` Il reste <b>${self.length}</b> réponse${self.length>1?'s':''} rédigée${self.length>1?'s':''} à évaluer toi-même ci-dessous (sois honnête : c’est ce qui te fait progresser).`:''}</p>
+ <div class="row"><button class="btn hl" id="epnote">Calculer ma note</button><a class="btn ghost" href="#tests">Retour aux tests</a></div></div>${out}
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn hl" id="epnote2">Calculer ma note</button></div></div></section>`;
+ const fin=()=>{const sp=self.reduce((a,x)=>{const c=$(`[name="sp${x.id}"]:checked`);return a+(c?+c.value:0)},0);const missing=self.filter(x=>!$(`[name="sp${x.id}"]:checked`)).length;
+  const note=Math.round(2*20*(auto+sp)/Math.max(1,tot))/2;ST.best.ep=ST.best.ep||{};const first=ST.best.ep[EP.s]==null;ST.best.ep[EP.s]=Math.max(ST.best.ep[EP.s]??0,note);save();if(!EP.noted){gain(30,'Épreuve terminée : +30 XP');TEL.ev('epreuve',{s:EP.s,note});self.forEach(x=>{const c=$(`[name="sp${x.id}"]:checked`);TEL.ans(x.s,!!c&&+c.value===x.max)})}EP.noted=true;if(note>=14)confetti();
+  $('#epres').innerHTML=`<p class="qkind">Épreuve type DS · ${esc(s.n)}</p><div class="big">${String(note).replace('.',',')}<span style="font-size:.4em;color:var(--muted)"> / 20</span></div>
+  <p class="qq" style="margin-top:10px">${note>=14?'Très solide, tu es prêt·e pour ce chapitre du DS.':note>=10?'La moyenne est là. Revois les questions ratées ci-dessous, elles sont dans tes révisions.':'Pas encore au niveau, et c’est le moment de le découvrir. Reprends les fiches des questions ratées et refais une épreuve dans quelques jours.'}</p>
+  ${missing?`<p class="hint">${missing} réponse(s) rédigée(s) non évaluée(s) comptée(s) 0.</p>`:''}<div class="row"><button class="btn hl" id="epagain">Nouvelle épreuve</button><a class="btn" href="#tests">Retour aux tests</a></div>`;
+  $('#epagain').onclick=()=>startEpreuve(EP.s);scrollTo({top:0,behavior:'smooth'})};
+ $('#epnote').onclick=fin;$('#epnote2').onclick=fin;scrollTo(0,0)}
+const selfPts=(id,max)=>`<div class="selfp"><span>Tes points :</span>${Array.from({length:max*2+1},(_,i)=>i/2).filter(v=>max<=2||v%1===0).map(v=>`<label><input type="radio" name="sp${id}" value="${v}">${String(v).replace('.',',')}</label>`).join('')}<span class="hint">/ ${max}</span></div>`;
+/* ---------- signalement d'erreur ---------- */
+const repBtn=ctx=>`<button class="repb" type="button" data-rep="${esc(encodeURIComponent(JSON.stringify(ctx)))}">⚑ Signaler une erreur</button>`;
+function openReport(ctx){let m=$('#repm');if(!m){m=document.createElement('div');m.id='repm';document.body.appendChild(m)}
+ m.innerHTML=`<div class="gbox"><h2 style="margin:0">Signaler une erreur</h2><p class="gnote" style="margin:6px 0 10px">${esc(ctx.label||'')}</p><textarea id="repmsg" rows="4" class="field" placeholder="Qu’est-ce qui ne va pas ? (réponse fausse, faute, explication confuse…)"></textarea><div class="row" style="gap:8px;margin-top:10px"><button class="btn pri" id="repsend" type="button">Envoyer</button><button class="btn ghost" id="repx" type="button">Annuler</button></div></div>`;
+ m.hidden=false;$('#repmsg').focus();$('#repx').onclick=()=>m.hidden=true;m.onclick=e=>{if(e.target===m)m.hidden=true};
+ $('#repsend').onclick=()=>{const msg=$('#repmsg').value.trim().slice(0,600);if(!msg){$('#repmsg').focus();return}ST.reports=ST.reports||[];ST.reports.push({...ctx,msg,ts:Date.now()});save();TEL.ev('report',{ref:ctx.ref||'',label:String(ctx.label||'').slice(0,200),msg});m.hidden=true;toast('Merci ! Signalement envoyé')}}
+/* ---------- mode hors connexion ---------- */
+async function cacheAllDocs(btn){const subs=[...new Set(CAT.map(d=>d.s))];let i=0;btn.disabled=true;for(const s of subs){btn.textContent=`Téléchargement… ${++i}/${subs.length}`;try{await LOCK.bundle('docs-'+s)}catch(e){}}btn.textContent='✓ Cours disponibles hors connexion'}
+/* ---------- statistiques (Supabase) ---------- */
+window.TEL=(()=>{const T={},QK='rv-telq';let u=null,n=null,agg=null,last=Date.now();
+ const on=()=>!!(window.SUPA&&SUPA.url&&SUPA.key);T.on=on;
+ const q=()=>{try{return JSON.parse(localStorage.getItem(QK)||'[]')}catch(e){return[]}};const setq=a=>{try{localStorage.setItem(QK,JSON.stringify(a.slice(-400)))}catch(e){}};
+ const blank=()=>({day:today(),a:0,ok:0,sec:0,subj:{}});
+ T.ev=(kind,d={})=>{if(!u||!on())return;const a=q();a.push({u,kind,client_ts:new Date().toISOString(),d:{n,...d}});setq(a)};
+ function commit(){if(!agg||(!agg.a&&agg.sec<30))return;T.ev('act',{day:agg.day,a:agg.a,ok:agg.ok,sec:agg.sec,subj:agg.subj,h:new Date().getHours()});agg=blank()}
+ let busy=false;T.flush=async keep=>{if(!on()||busy||!u)return;commit();const a=q();if(!a.length)return;busy=true;const batch=a.slice(0,100);
+  try{const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/events',{method:'POST',keepalive:!!keep&&JSON.stringify(batch).length<60000,headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(batch)});if(r.ok){const cur=q();setq(cur.slice(batch.length))}}catch(e){}busy=false};
+ T.ans=(s,ok)=>{if(!u||!on())return;if(!agg||agg.day!==today()){commit();agg=blank()}agg.a++;if(ok)agg.ok++;if(s)agg.subj[s]=(agg.subj[s]||0)+1;last=Date.now()};
+ T.start=(U,created)=>{u=U.u;n=U.n;if(!on())return;agg=blank();const hk='rv-tel-hello-'+u;
+  if(U.isNew){T.ev('signup',{created:created||Date.now()});localStorage.setItem(hk,1)}else if(!localStorage.getItem(hk)){T.ev('hello',{created:created||null});localStorage.setItem(hk,1)}
+  T.ev('login',{});['click','keydown','touchstart','scroll'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true}));
+  setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-last<90e3){if(!agg||agg.day!==today()){commit();agg=blank()}agg.sec+=15}},15e3);
+  setInterval(()=>T.flush(),180e3);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')T.flush(true)});addEventListener('online',()=>T.flush());setTimeout(()=>T.flush(),4000)};
+ return T})();
+/* ---------- tableau de bord admin ---------- */
+const isAdmin=()=>(LOCK.user||'').toLowerCase()==='lamaveillance';
+async function adminRpc(fn,args){const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok){const t=await r.text();throw new Error(/forbidden/.test(t)?'forbidden':'http '+r.status)}return r.status===204?null:r.json()}
+let ADM={demo:false,ev:null};
+function adminView(){const m=$('#main');if(!isAdmin()){location.replace('#accueil');return}
+ if(!TEL.on()&&!ADM.demo){m.innerHTML=`<section class="band"><div class="narrow"><div class="card"><h1>Tableau de bord admin</h1><p class="lead">Les statistiques ne sont pas encore activées : il manque le projet Supabase (URL et clé publique) dans le site.</p>
+  <ol><li>Crée un projet gratuit sur supabase.com.</li><li>Colle le fichier <code>supabase.sql</code> dans <b>SQL Editor</b> puis <b>Run</b>.</li><li>Définis ton mot de passe admin (commande en fin de fichier).</li><li>Donne à Claude la <b>Project URL</b> et la clé <b>anon public</b> pour activer la collecte.</li></ol>
+  <button class="btn hl" id="admdemo">Voir avec des données de démonstration</button></div></div></section>`;$('#admdemo').onclick=()=>{ADM.demo=true;ADM.ev=demoEvents();adminRender()};return}
+ if(ADM.demo){adminRender();return}
+ const pw=sessionStorage.getItem('rv-admpw');if(!pw){m.innerHTML=`<section class="band"><div class="narrow"><div class="card"><h1>Tableau de bord admin</h1><form id="admf" class="row" style="align-items:flex-end"><label class="fld" style="flex:1"><span>Mot de passe admin</span><input class="field" type="password" id="admpw" autocomplete="current-password" required></label><button class="btn pri">Ouvrir</button></form><p class="err" id="admerr" style="color:#c0283b"></p></div></div></section>`;
+  $('#admpw').focus();$('#admf').onsubmit=async e=>{e.preventDefault();const v=$('#admpw').value;$('#admerr').textContent='Vérification…';try{ADM.ev=await adminRpc('admin_events',{pw:v});sessionStorage.setItem('rv-admpw',v);adminRender()}catch(x){$('#admerr').textContent=x.message==='forbidden'?'Mot de passe incorrect.':'Serveur injoignable ('+x.message+').'}};return}
+ m.innerHTML='<section class="band"><div class="narrow"><p class="hint">Chargement des statistiques…</p></div></section>';
+ adminRpc('admin_events',{pw}).then(ev=>{ADM.ev=ev;adminRender()}).catch(x=>{if(x.message==='forbidden')sessionStorage.removeItem('rv-admpw');m.innerHTML=`<section class="band"><div class="narrow"><div class="empty"><p>Impossible de charger les statistiques (${esc(x.message)}).</p><a class="btn" href="#admin">Réessayer</a></div></div></section>`})}
+function dkey(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function adminStats(ev){const U={},now=Date.now();const repts=[],subj={},heat=Array.from({length:7},()=>Array(24).fill(0));let sessions=0,answers=0,okc=0;
+ const user=e=>U[e.u]||(U[e.u]={u:e.u,n:e.d&&e.d.n||e.u,created:null,first:Infinity,last:0,days:new Set(),sess:0,a:0,ok:0,sec:0});
+ ev.forEach(e=>{const t=new Date(e.ts||e.client_ts).getTime(),x=user(e);x.first=Math.min(x.first,t);if(e.d&&e.d.n)x.n=e.d.n;
+  if(e.kind==='signup'||e.kind==='hello'){if(e.d&&e.d.created)x.created=Math.min(x.created||Infinity,e.d.created)}
+  if(e.kind==='login'||e.kind==='act'){x.last=Math.max(x.last,t);x.days.add(e.kind==='act'&&e.d.day?e.d.day:dkey(t))}
+  if(e.kind==='login'){const d=new Date(t);heat[(d.getDay()+6)%7][d.getHours()]+=1}
+  if(e.kind==='act'){x.a+=e.d.a||0;x.ok+=e.d.ok||0;x.sec+=e.d.sec||0;answers+=e.d.a||0;okc+=e.d.ok||0;for(const[k,v]of Object.entries(e.d.subj||{}))subj[k]=(subj[k]||0)+v;const d=new Date(t);heat[(d.getDay()+6)%7][d.getHours()]+=Math.max(1,Math.round((e.d.a||0)/5))}
+  if(e.kind==='session'){x.sess++;sessions++}if(e.kind==='report')repts.push(e)});
+ const users=Object.values(U).map(x=>{x.created=x.created||x.first;let s=0;const d=new Date();if(!x.days.has(dkey(d)))d.setDate(d.getDate()-1);while(x.days.has(dkey(d))){s++;d.setDate(d.getDate()-1)}x.streak=s;x.d7=[...x.days].filter(k=>now-new Date(k+'T12:00').getTime()<7*864e5).length;return x});
+ const act=w=>users.filter(x=>[...x.days].some(k=>now-new Date(k+'T23:59').getTime()<w*864e5)).length;
+ const days30=Array.from({length:30},(_,i)=>{const d=new Date(now-(29-i)*864e5);const k=dkey(d);return{k,l:(29-i)%5===0?d.getDate()+'/'+(d.getMonth()+1):'',n:users.filter(x=>x.days.has(k)).length}});
+ const weeks=Array.from({length:12},(_,i)=>{const end=now-(11-i)*7*864e5,start=end-7*864e5;const de=new Date(end);return{t:'semaine du '+new Date(start).toLocaleDateString('fr-FR'),l:(11-i)%3===0?de.getDate()+'/'+(de.getMonth()+1):'',n:users.filter(x=>x.created>start&&x.created<=end).length,c:users.filter(x=>x.created<=end).length}});
+ return{users,repts,subj,heat,sessions,answers,okc,today:act(1),w7:act(7),w30:act(30),days30,weeks}}
+function adminRender(){const m=$('#main'),S=adminStats(ADM.ev||[]);const bars=(arr,lab)=>{const mx=Math.max(1,...arr.map(x=>x.n));return `<div class="fc adm">${arr.map(x=>`<div title="${esc(x.t||x.k||x.l)} : ${x.n}"><span>${x.n||''}</span><i style="height:${Math.round(100*x.n/mx)}%"></i><small>${esc(String(x.l))}</small></div>`).join('')}</div>`};
+ const hmx=Math.max(1,...S.heat.flat());const users=S.users.slice().sort((a,b)=>b.d7-a.d7||b.a-a.a||b.last-a.last);const fd=t=>t?new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit'}):'—';const fdt=t=>t?new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+ const subs=Object.entries(S.subj).sort((a,b)=>b[1]-a[1]).map(([k,n])=>({l:(SM[k]||{n:k}).n,n}));const open=S.repts.filter(r=>!(r.d&&r.d.done));
+ m.innerHTML=`<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Tableau de bord admin</h1><div class="row">${ADM.demo?'<span class="chip k-sujet">Données de démonstration</span>':''}<button class="btn" id="admcsv">Exporter (CSV)</button>${ADM.demo?'':'<button class="btn ghost" id="admout">Fermer</button>'}</div></div>
+ <div class="stats" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="stat"><b>${S.users.length}</b><span>comptes</span></div><div class="stat"><b>${S.today}</b><span>actifs aujourd’hui</span></div><div class="stat"><b>${S.w7}</b><span>actifs sur 7 j</span></div><div class="stat"><b>${S.w30}</b><span>actifs sur 30 j</span></div><div class="stat"><b>${S.sessions}</b><span>séances terminées</span></div><div class="stat"><b>${S.answers}</b><span>réponses données</span></div><div class="stat"><b>${S.answers?Math.round(100*S.okc/S.answers)+' %':'—'}</b><span>réussite moyenne</span></div></div>
+ <div class="pgrid"><div class="card"><h2 style="margin-top:0">Utilisateurs actifs par jour (30 j)</h2>${bars(S.days30.map(x=>({...x,l:x.l})))}</div>
+ <div class="card"><h2 style="margin-top:0">Inscriptions par semaine</h2>${bars(S.weeks)}<p class="hint">Total cumulé : ${S.weeks[S.weeks.length-1].c} comptes.</p></div>
+ <div class="card"><h2 style="margin-top:0">Quand ils révisent</h2><div class="hgrid">${['L','M','M','J','V','S','D'].map((d,i)=>`<span>${d}</span>${S.heat[i].map((v,h)=>`<i title="${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i]} ${h} h : ${v}" style="opacity:${v?(.15+.85*v/hmx).toFixed(2):1};background:${v?'#2fae68':'#ebe8df'}"></i>`).join('')}`).join('')}<span></span>${Array.from({length:24},(_,h)=>`<small>${h%6===0?h:''}</small>`).join('')}</div></div>
+ <div class="card"><h2 style="margin-top:0">Matières les plus travaillées</h2>${subs.length?subs.map(x=>`<div class="wk" style="--c:#2f6fe4"><span>${esc(x.l)}</span><div class="meter"><i style="width:${Math.round(100*x.n/subs[0].n)}%"></i></div><b>${x.n}</b></div>`).join(''):'<p class="hint">Pas encore de données.</p>'}</div></div>
+ <h2>Par utilisateur</h2><div class="card tscroll"><table class="mini adm"><thead><tr><th>Pseudo</th><th>Inscription</th><th>Dernière connexion</th><th>Jours actifs (7 j)</th><th>Séances</th><th>Réponses</th><th>Réussite</th><th>Série</th><th>Temps</th></tr></thead><tbody>${users.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${fd(x.created)}</td><td>${fdt(x.last)}</td><td>${x.d7}</td><td>${x.sess}</td><td>${x.a}</td><td>${x.a?Math.round(100*x.ok/x.a)+' %':'—'}</td><td>${x.streak?'🔥 '+x.streak:'—'}</td><td>${Math.round(x.sec/60)} min</td></tr>`).join('')||'<tr><td colspan="9" class="hint">Aucun compte pour l’instant.</td></tr>'}</tbody></table></div>
+ <h2>Erreurs signalées <small class="hint">(${open.length} à traiter)</small></h2><div class="card">${S.repts.length?S.repts.slice().reverse().map(r=>`<div class="trapi ${r.d&&r.d.done?'donei':''}"><div class="row" style="justify-content:space-between"><span class="hint">${fdt(new Date(r.ts||r.client_ts))} · ${esc(r.d&&r.d.n||r.u)}</span>${r.d&&r.d.done?'<span class="chip">Traité</span>':`<button class="btn sm" data-rdone="${r.id}">Marquer comme traité</button>`}</div><b>${esc(r.d&&r.d.label||'')}</b><div>${esc(r.d&&r.d.msg||'')}</div></div>`).join(''):'<p class="hint">Aucun signalement.</p>'}</div>
+ <p class="hint" style="margin-top:18px">Seules ces statistiques d’usage sont collectées (connexions, nombre de réponses, temps, matières, signalements) : ni mots de passe, ni textes écrits dans les exercices.</p></div></section>`;
+ $('#admcsv').onclick=()=>{const rows=[['pseudo','inscription','derniere_connexion','jours_actifs_7j','seances','reponses','reussite_pct','serie','minutes']].concat(users.map(x=>[x.n,fd(x.created),fdt(x.last),x.d7,x.sess,x.a,x.a?Math.round(100*x.ok/x.a):'',x.streak,Math.round(x.sec/60)]));const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='stats-revisions-'+today()+'.csv';a.click()};
+ if($('#admout'))$('#admout').onclick=()=>{sessionStorage.removeItem('rv-admpw');location.hash='accueil'};
+ $$('[data-rdone]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.rdone;const r=ADM.ev.find(e=>e.id===id);try{if(!ADM.demo)await adminRpc('admin_report_done',{pw:sessionStorage.getItem('rv-admpw'),rid:id});r.d={...r.d,done:true};adminRender()}catch(x){toast('Échec : '+x.message)}})}
+function demoEvents(){const names=['LaMaveillance','TontonTorres','Inès','Kevin_93','Yanis','Sarah.L','Tom','Lucas'],ev=[];let id=1;const now=Date.now(),subs=['b1r','b1b','cejma','cyber','web','sys'];
+ names.forEach((n,k)=>{const u=n.toLowerCase(),created=now-(60-k*7)*864e5;ev.push({id:id++,u,kind:k<2?'hello':'signup',ts:new Date(created).toISOString(),d:{n,created}});
+  const freq=[.8,.5,.9,.15,.6,.7,.3,.05][k];for(let d=Math.floor((now-created)/864e5);d>=0;d--){if(Math.random()>freq)continue;const t=now-d*864e5-((8+Math.floor(Math.random()*14))%24)*36e5+Math.random()*36e5;const a=10+Math.floor(Math.random()*50);const s={};s[subs[Math.floor(Math.random()*subs.length)]]=a;
+   ev.push({id:id++,u,kind:'login',ts:new Date(t).toISOString(),d:{n}},{id:id++,u,kind:'act',ts:new Date(t+9e5).toISOString(),d:{n,day:dkey(t),a,ok:Math.round(a*(.55+Math.random()*.4)),sec:300+Math.floor(Math.random()*1500),subj:s}});if(Math.random()<.6)ev.push({id:id++,u,kind:'session',ts:new Date(t+1e6).toISOString(),d:{n}})}});
+ ev.push({id:id++,u:'yanis',kind:'report',ts:new Date(now-2*864e5).toISOString(),d:{n:'Yanis',label:'QCM : Quel est le masque /26 ?',msg:'La réponse 255.255.255.192 est comptée fausse alors que c’est juste.'}},{id:id++,u:'sarah.l',kind:'report',ts:new Date(now-5*864e5).toISOString(),d:{n:'Sarah.L',label:'Fiche C3 · SLA',msg:'Faute de frappe dans le tableau MTTR.',done:true}});
+ return ev.sort((a,b)=>new Date(a.ts)-new Date(b.ts))}
+
 /* ---------- ROUTER ---------- */
 let pendingCh=null;
 async function route(){
  const h=location.hash.slice(1)||'accueil';$('#side').classList.remove('open');renderNav();const m=$('#main');
  if(SP&&h!=='sprint'){clearInterval(window._sp);SP=null}
  if(QZ&&!['quiz','examen'].includes(h)){clearInterval(window._ti);QZ=null}
- if(RS&&h!=='seance')RS=null;if(!h.startsWith('rappel-'))clearInterval(window._fr);
+ if(RS&&h!=='seance')RS=null;if(EP&&h!=='epreuve'){clearInterval(window._ep);EP=null}if(!h.startsWith('rappel-'))clearInterval(window._fr);
  if(h.startsWith('d-'))await doc(h.slice(2));
  else if(h.startsWith('m-'))m.innerHTML=subject(h.slice(2));
  else if(h.startsWith('f-')||h.startsWith('c-'))m.innerHTML=ficheView(h.slice(2));
@@ -1217,8 +1396,11 @@ async function route(){
  else if(h==='seance'){if(!RS){location.replace('#session');return}}
  else if(h.startsWith('rappel-'))freeRecall(h.slice(7));
  else if(h==='plan'){m.innerHTML=planView();bindPlan()}
- else if(h==='progres'){m.innerHTML=progressView();if($('#trapgo'))$('#trapgo').onclick=()=>startRun(shuffle((ST.traps||[]).map(id=>ITEMS[id]).filter(Boolean)).slice(0,20),{title:'Mes pièges'})}
+ else if(h==='progres'){m.innerHTML=progressView();if($('#trapgo'))$('#trapgo').onclick=()=>startRun(shuffle((ST.traps||[]).map(id=>ITEMS[id]).filter(Boolean)).slice(0,20),{title:'À surveiller'})}
  else if(h==='methode')m.innerHTML=methodView();
+ else if(h==='tests')m.innerHTML=testsView();
+ else if(h==='epreuve'){if(EP&&EP.done)EP=null;if(!EP){m.innerHTML=epreuveIntro();const upd=()=>{$('#epcomp').textContent=epDescribe($('#eps input:checked').value)};$$('#eps input').forEach(x=>x.onchange=upd);upd();$('#epgo').onclick=()=>startEpreuve($('#eps input:checked').value)}}
+ else if(h==='admin')adminView();
  else if(h==='examen'){if(!QZ){m.innerHTML=examIntro();$('#exgo').onclick=startExam}}
  else if(h==='sprint'){if(!SP){m.innerHTML=sprintIntro();$('#spgo').onclick=()=>startSprint($('#sps input:checked').value)}}
  else if(h==='cartes'){if(pendingCh){FC.ch=pendingCh;FC.subj='';pendingCh=null}m.innerHTML=cardsView();bindCards()}
@@ -1241,15 +1423,17 @@ document.addEventListener('click',e=>{
  if(a.dataset.st){subTab[a.dataset.sid]=a.dataset.st;$('#main').innerHTML=subject(a.dataset.sid);return}
  if(a.dataset.to){e.preventDefault();const t=document.getElementById(a.dataset.to)||document.querySelector(`[name="${CSS.escape(a.dataset.to)}"]`);if(t)t.scrollIntoView({behavior:'smooth'});return}
  if(a.classList.contains('glightbox')){e.preventDefault();const im=a.querySelector('img');if(im)openLb(im.src);return}
+ if(a.dataset.rep){e.preventDefault();try{openReport(JSON.parse(decodeURIComponent(a.dataset.rep)))}catch(x){}return}
  if(a.dataset.rvCh){chapterRevise(a.dataset.rvCh,'rev');return}if(a.dataset.rvPre){chapterRevise(a.dataset.rvPre,'pre');return}if(a.dataset.rvWhy){chapterRevise(a.dataset.rvWhy,'why');return}
- if(a.tagName==='A'&&a.getAttribute('href')===location.hash){e.preventDefault();QZ=null;SP=null;RS=null;route()}
+ if(a.id==='offl'){cacheAllDocs(a);return}
+ if(a.tagName==='A'&&a.getAttribute('href')===location.hash){e.preventDefault();QZ=null;SP=null;RS=null;if(EP&&!EP.done)return;EP=null;route()}
 });
 document.addEventListener('change',e=>{if(e.target.name==='trt'||e.target.name==='trs'){trF[e.target.name==='trt'?'type':'s']=e.target.value;$('#main').innerHTML=trainingView();return}if(e.target.name==='ff'){ficheFilter=e.target.value||null;$('#main').innerHTML=fichesView()}});
 document.addEventListener('click',e=>{const im=e.target.closest('.prose img');if(im&&!im.closest('a'))openLb(im.src)});
 const openLb=src=>{const lb=$('#lb');lb.querySelector('img').src=src;lb.classList.add('on')};
 $('#lb').onclick=()=>$('#lb').classList.remove('on');
 addEventListener('keydown',e=>{
- if(e.key==='Escape')$('#lb').classList.remove('on');
+ if(e.key==='Escape'){$('#lb').classList.remove('on');const rm=$('#repm');if(rm)rm.hidden=true}
  const tag=document.activeElement.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
  if(SP&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();answerSprint(e.key==='ArrowLeft');return}
  if(RS&&$('#qcard')){const gb=$$('#ract [data-g]');if(gb.length&&/^[1-4]$/.test(e.key)){gb[+e.key-1].click();return}if(/^[1-9]$/.test(e.key)){const b=$$('.opt')[+e.key-1];if(b)b.click();return}if(e.key==='Enter'){e.preventDefault();const n=$('#rnext')||(!$('#rconf [data-cf="sure"]')?.disabled&&$('#rconf [data-cf="sure"]'))||$('#rshow');if(n)n.click()}return}
@@ -1261,10 +1445,11 @@ $('#menu').onclick=()=>$('#side').classList.toggle('open');
 $('#side').addEventListener('click',e=>{if(e.target===$('#side'))$('#side').classList.remove('open')});
 $('#sform').onsubmit=e=>{e.preventDefault();if(location.hash==='#recherche')doSearch($('#sq').value);else location.hash='recherche';$('#sq').blur()};
 (async()=>{
- try{const U=await LOCK.unlock();SKEY='rev-s1-'+U.u;loadST();const core=await LOCK.bundle('core');const c=core.catalog,r=core.rev,q=core.qcm;CAT=c;CH=r.chapters;REVCARDS=r.cards;OLDQ=r.quiz;EXS=r.ex;QCM=q}catch(e){$('#main').innerHTML='<div class="band"><div class="empty"><p>Le contenu n’a pas pu être chargé.</p><button class="btn hl" onclick="LOCK.logout()">Se reconnecter</button></div></div>';return}
+ try{const U=await LOCK.unlock();SKEY='rev-s1-'+U.u;loadST();try{TEL.start(U,U.created)}catch(x){}const core=await LOCK.bundle('core');const c=core.catalog,r=core.rev,q=core.qcm;CAT=c;CH=r.chapters;REVCARDS=r.cards;OLDQ=r.quiz;EXS=r.ex;QCM=q}catch(e){$('#main').innerHTML='<div class="band"><div class="empty"><p>Le contenu n’a pas pu être chargé.</p><button class="btn hl" onclick="LOCK.logout()">Se reconnecter</button></div></div>';return}
  CAT.forEach(d=>BYID[d.id]=d);CH.forEach(c=>CHM[c.id]=c);buildCards();buildItems();
  if(ST.known){for(const k of Object.keys(ST.known)){const[s,f]=k.split('|');const c=CARDS.find(x=>x.s===s&&x.f===f);if(c)ST.box[c.id]=3}delete ST.known;save()}
- ST._lv=level(ST.xp);route()})();
+ ST._lv=level(ST.xp);route();
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 }
 </script>
 </body>
