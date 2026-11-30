@@ -413,34 +413,56 @@ window.SUPA={url:'https://zenrwibnqxpgfdwxviaz.supabase.co',key:'sb_publishable_
 window.LOCK=(()=>{
  const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));const bu=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
  const $g=id=>document.getElementById(id);
- let key=null,cache={},meta=null;const L={user:null};
+ let key=null,cache={},meta=null;const L={user:null,ptoken:null};
+ const rpc=async(fn,args)=>{if(!(window.SUPA&&SUPA.url&&SUPA.key))throw new Error('nodb');const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok){let m='http';try{m=(await r.json()).message||m}catch(e){}throw new Error(m)}return r.status===204?null:r.json()};
+ L.rpc=rpc;L.hasDB=()=>!!(window.SUPA&&SUPA.url&&SUPA.key);
  const loc=()=>{try{return JSON.parse(localStorage.getItem('rv-accounts')||'{}')}catch(e){return{}}};
  async function imp(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
  async function kek(pw,salt,use){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:meta.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,use)}
  async function unwrap(rec,pw){const k=await kek(pw,ub(rec.s),['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:ub(rec.i)},k,ub(rec.k))}
- async function tryStored(){try{const v=sessionStorage.getItem('rv-k')||localStorage.getItem('rv-k');if(!v)return null;const o=JSON.parse(v);key=await imp(ub(o.k));L.user=o.n;return{u:o.u,n:o.n}}catch(e){return null}}
- function remember(rec,raw,keep){const v=JSON.stringify({u:rec.u,n:rec.n,k:bu(raw)});sessionStorage.setItem('rv-k',v);if(keep)localStorage.setItem('rv-k',v)}
+ async function tryStored(){try{const v=sessionStorage.getItem('rv-k')||localStorage.getItem('rv-k');if(!v)return null;const o=JSON.parse(v);key=await imp(ub(o.k));L.user=o.n;L.ptoken=o.t||null;return{u:o.u,n:o.n}}catch(e){return null}}
+ function remember(rec,raw,keep,token){const v=JSON.stringify({u:rec.u,n:rec.n,k:bu(raw),t:token||null});sessionStorage.setItem('rv-k',v);if(keep)localStorage.setItem('rv-k',v)}
+ L.rawKey=()=>{try{return ub(JSON.parse(sessionStorage.getItem('rv-k')||localStorage.getItem('rv-k')).k)}catch(e){return null}};
+ L.adminAccounts=pw=>rpc('acct_admin_list',{pw});
+ L.adminResetPassword=async(adminPw,targetU,newPass)=>{const raw=L.rawKey();if(!raw)throw new Error('nokey');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kek(newPass,salt,['encrypt']);const wk=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw);return rpc('acct_admin_reset',{pw:adminPw,p_u:targetU.toLowerCase(),p_pass:newPass,p_s:bu(salt),p_i:bu(iv),p_k:bu(wk)})};
  L.unlock=async()=>{meta=await(await fetch('data/keys.json?t='+Date.now(),{cache:'no-store'})).json();const st=await tryStored();if(st){try{await L.bundle('core');return st}catch(e){key=null;cache={};localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k')}}
   const g=$g('gate');g.hidden=false;$g('gu').focus();if(window.SUPA&&SUPA.url&&SUPA.key)$g('telnote').hidden=false;
   document.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{const up=b.dataset.gt==='up';document.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('on',x===b));$g('gform').hidden=up;$g('sform2').hidden=!up;(up?$g('su'):$g('gu')).focus()});
   return new Promise(res=>{
    $g('gform').onsubmit=async e=>{e.preventDefault();const btn=$g('gbtn'),err=$g('gerr');err.textContent='';btn.disabled=true;btn.textContent='Vérification…';
-    const u=$g('gu').value.trim().toLowerCase(),p=$g('gp').value;const rec=meta.users.find(x=>x.u===u)||loc()[u];
-    try{if(!rec)throw 0;const raw=await unwrap(rec,p);key=await imp(raw);L.user=rec.n;remember(rec,raw,$g('grem').checked);g.hidden=true;res({u:rec.u,n:rec.n,created:rec.created})}
-    catch(x){err.textContent='Identifiant ou mot de passe incorrect.';btn.disabled=false;btn.textContent='Se connecter'}};
+    const u=$g('gu').value.trim().toLowerCase(),p=$g('gp').value,keep=$g('grem').checked,main=meta.users.find(x=>x.u===u);
+    const fin=(rec,raw,token)=>{L.user=rec.n;L.ptoken=token||null;remember(rec,raw,keep,token);g.hidden=true;res({u:rec.u||u,n:rec.n,created:rec.created})};
+    try{
+     if(main){const raw=await unwrap(main,p);key=await imp(raw);return fin(main,raw,null)}
+     if(L.hasDB()){
+      try{const row=await rpc('acct_login',{p_u:u,p_pass:p});const r=Array.isArray(row)?row[0]:row;if(!r)throw new Error('bad');
+       const rec={u,n:r.n,s:r.s,i:r.i,k:r.k,created:r.created};const raw=await unwrap(rec,p);
+       const all=loc();all[u]=rec;localStorage.setItem('rv-accounts',JSON.stringify(all));
+       key=await imp(raw);return fin(rec,raw,r.token)}
+      catch(e){if(e&&e.message&&e.message!=='bad'&&e.message!=='http'){const rec=loc()[u];if(rec){const raw=await unwrap(rec,p);key=await imp(raw);return fin(rec,raw,null)}}
+       if(e&&e.message==='bad'){const rec=loc()[u];if(rec){const raw=await unwrap(rec,p);key=await imp(raw);return fin(rec,raw,null)}}
+       throw 0}
+     }
+     const rec=loc()[u];if(!rec)throw 0;const raw=await unwrap(rec,p);key=await imp(raw);return fin(rec,raw,null)
+    }catch(x){err.textContent='Identifiant ou mot de passe incorrect.';btn.disabled=false;btn.textContent='Se connecter'}};
    $g('sform2').onsubmit=async e=>{e.preventDefault();const btn=$g('sbtn'),err=$g('serr');err.textContent='';
     const n=$g('su').value.trim(),u=n.toLowerCase(),p=$g('sp').value,p2=$g('sp2').value,c=$g('sc').value.trim();
     if(!/^[\p{L}\p{N}_.\- ]{3,30}$/u.test(n)){err.textContent='Identifiant : 3 à 30 lettres, chiffres, espaces, - _ .';return}
     if(p.length<8){err.textContent='Mot de passe trop court (8 caractères minimum).';return}
     if(p!==p2){err.textContent='Les deux mots de passe ne sont pas identiques.';return}
-    if(meta.users.some(x=>x.u===u)||loc()[u]){err.textContent='Cet identifiant est déjà pris.';return}
+    if(meta.users.some(x=>x.u===u)){err.textContent='Cet identifiant est déjà pris.';return}
     btn.disabled=true;btn.textContent='Création…';
     try{let raw;try{raw=await unwrap(meta.invite,c)}catch(x){throw new Error('code')}
      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kek(p,salt,['encrypt']);
      const wk=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw);const rec={u,n,s:bu(salt),i:bu(iv),k:bu(wk),created:Date.now()};
+     let token=null;
+     if(L.hasDB()){try{token=await rpc('acct_signup',{p_u:u,p_n:n,p_pass:p,p_invite:c,p_s:rec.s,p_i:rec.i,p_k:rec.k})}
+      catch(x){if(x.message==='taken'){err.textContent='Cet identifiant est déjà pris.';btn.disabled=false;btn.textContent='Créer mon compte';return}
+       if(x.message==='code')throw new Error('code');}}
+     else if(loc()[u]){err.textContent='Cet identifiant est déjà pris.';btn.disabled=false;btn.textContent='Créer mon compte';return}
      const all=loc();all[u]=rec;localStorage.setItem('rv-accounts',JSON.stringify(all));
-     key=await imp(raw);L.user=n;remember(rec,raw,true);g.hidden=true;res({u,n,isNew:true,created:rec.created})}
-    catch(x){err.textContent=x.message==='code'?'Code d’invitation incorrect.':'Impossible de créer le compte sur cet appareil.';btn.disabled=false;btn.textContent='Créer mon compte'}};
+     key=await imp(raw);L.user=n;L.ptoken=token;remember(rec,raw,true,token);g.hidden=true;res({u,n,isNew:true,created:rec.created})}
+    catch(x){err.textContent=x.message==='code'?'Code d’invitation incorrect.':'Impossible de créer le compte.';btn.disabled=false;btn.textContent='Créer mon compte'}};
   })};
  L.bundle=name=>cache[name]||(cache[name]=(async()=>{const r=await fetch('data/'+name+'.bin?v='+encodeURIComponent((meta&&meta.v)||''),{cache:'no-cache'});if(!r.ok)throw new Error('fetch');const buf=new Uint8Array(await r.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
@@ -492,8 +514,12 @@ const pickN=(a,n)=>shuffle(a).slice(0,n);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /* ---------- STATE ---------- */
 let ST={seen:{},xp:0,days:{},qs:{},box:{},best:{},last:null,fread:{},goal:100,fs:{},ds:{},cal:{},set:{},plan:{},traps:[],free:{},guide:{}};
-let SKEY='rev-s1';function loadST(){try{const o=JSON.parse(localStorage.getItem(SKEY)||'{}');Object.assign(ST,o);ST.qs=ST.qs||{};ST.box=ST.box||{};ST.days=ST.days||{};ST.fread=ST.fread||{};ST.ex=ST.ex||{};ST.gen=ST.gen||{};ST.fs=ST.fs||{};ST.ds=ST.ds||{};ST.cal=ST.cal||{};ST.plan=ST.plan||{};ST.traps=ST.traps||[];ST.free=ST.free||{};ST.guide=ST.guide||{}}catch(e){}ST.set=Object.assign({newDay:15,maxRev:80,dr:.9},ST.set||{})}
-const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}};
+let SKEY='rev-s1',CURU='';function loadST(){try{const o=JSON.parse(localStorage.getItem(SKEY)||'{}');Object.assign(ST,o);ST.qs=ST.qs||{};ST.box=ST.box||{};ST.days=ST.days||{};ST.fread=ST.fread||{};ST.ex=ST.ex||{};ST.gen=ST.gen||{};ST.fs=ST.fs||{};ST.ds=ST.ds||{};ST.cal=ST.cal||{};ST.plan=ST.plan||{};ST.traps=ST.traps||[];ST.free=ST.free||{};ST.guide=ST.guide||{}}catch(e){}ST.set=Object.assign({newDay:15,maxRev:80,dr:.9},ST.set||{})}
+const save=()=>{try{ST.rev=(ST.rev||0)+1;localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}schedulePush()};
+let _pushT=null,_pushing=false;function schedulePush(){if(!LOCK.hasDB()||!LOCK.ptoken)return;clearTimeout(_pushT);_pushT=setTimeout(pushProgress,4000)}
+async function pushProgress(){if(_pushing||!LOCK.hasDB()||!LOCK.ptoken)return;_pushing=true;try{await LOCK.rpc('acct_push',{p_u:CURU,p_token:LOCK.ptoken,p_data:ST})}catch(e){}_pushing=false}
+async function syncPull(){if(!LOCK.hasDB()||!LOCK.ptoken)return;try{const rem=await LOCK.rpc('acct_pull',{p_u:CURU,p_token:LOCK.ptoken});if(rem&&typeof rem==='object'&&(rem.rev||0)>(ST.rev||0)){for(const k in ST)delete ST[k];localStorage.setItem(SKEY,JSON.stringify(rem));loadST()}}catch(e){}schedulePush()}
+addEventListener('online',()=>schedulePush());addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pushProgress()});
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1900)};
 const level=xp=>{let l=0;while(xp>=50*(l+1)*(l+2)/2*2&&l<LEVELS.length-1)l++;return l};
 const lvlBase=l=>50*l*(l+1);
@@ -1364,10 +1390,27 @@ function adminRender(){const m=$('#main'),S=adminStats(ADM.ev||[]);const bars=(a
  <div class="card"><h2 style="margin-top:0">Matières les plus travaillées</h2>${subs.length?subs.map(x=>`<div class="wk" style="--c:#2f6fe4"><span>${esc(x.l)}</span><div class="meter"><i style="width:${Math.round(100*x.n/subs[0].n)}%"></i></div><b>${x.n}</b></div>`).join(''):'<p class="hint">Pas encore de données.</p>'}</div></div>
  <h2>Par utilisateur</h2><div class="card tscroll"><table class="mini adm"><thead><tr><th>Pseudo</th><th>Inscription</th><th>Dernière connexion</th><th>Jours actifs (7 j)</th><th>Séances</th><th>Réponses</th><th>Réussite</th><th>Série</th><th>Temps</th></tr></thead><tbody>${users.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${fd(x.created)}</td><td>${fdt(x.last)}</td><td>${x.d7}</td><td>${x.sess}</td><td>${x.a}</td><td>${x.a?Math.round(100*x.ok/x.a)+' %':'—'}</td><td>${x.streak?'🔥 '+x.streak:'—'}</td><td>${Math.round(x.sec/60)} min</td></tr>`).join('')||'<tr><td colspan="9" class="hint">Aucun compte pour l’instant.</td></tr>'}</tbody></table></div>
  <h2>Erreurs signalées <small class="hint">(${open.length} à traiter)</small></h2><div class="card">${S.repts.length?S.repts.slice().reverse().map(r=>`<div class="trapi ${r.d&&r.d.done?'donei':''}"><div class="row" style="justify-content:space-between"><span class="hint">${fdt(new Date(r.ts||r.client_ts))} · ${esc(r.d&&r.d.n||r.u)}</span>${r.d&&r.d.done?'<span class="chip">Traité</span>':`<button class="btn sm" data-rdone="${r.id}">Marquer comme traité</button>`}</div><b>${esc(r.d&&r.d.label||'')}</b><div>${esc(r.d&&r.d.msg||'')}</div></div>`).join(''):'<p class="hint">Aucun signalement.</p>'}</div>
+ <h2>Comptes et mots de passe</h2><div class="card" id="acctcard">${ADM.demo?'<p class="hint">Disponible une fois la base de données branchée : tu pourras voir les comptes et réinitialiser un mot de passe oublié.</p>':`
+  <p class="hint">Un camarade a oublié son mot de passe ? Donne-lui-en un nouveau ici. Il pourra se connecter de n'importe quel appareil avec.</p>
+  <div class="row" style="align-items:flex-end;gap:10px;flex-wrap:wrap"><label class="fld" style="flex:1;min-width:150px"><span>Identifiant</span><input class="field" id="arU" list="arList" placeholder="pseudo du camarade"><datalist id="arList"></datalist></label><label class="fld" style="flex:1;min-width:150px"><span>Nouveau mot de passe</span><input class="field" id="arP"></label><button class="btn" id="arGen" type="button">Générer</button><button class="btn pri" id="arGo" type="button">Réinitialiser</button></div>
+  <p id="arMsg" style="margin:10px 0 0"></p>
+  <h3 style="margin-bottom:6px">Comptes enregistrés (<span id="arN">…</span>)</h3><div id="arTable" class="tscroll"><p class="hint">Chargement…</p></div>`}</div>
  <p class="hint" style="margin-top:18px">Seules ces statistiques d’usage sont collectées (connexions, nombre de réponses, temps, matières, signalements) : ni mots de passe, ni textes écrits dans les exercices.</p></div></section>`;
  $('#admcsv').onclick=()=>{const rows=[['pseudo','inscription','derniere_connexion','jours_actifs_7j','seances','reponses','reussite_pct','serie','minutes']].concat(users.map(x=>[x.n,fd(x.created),fdt(x.last),x.d7,x.sess,x.a,x.a?Math.round(100*x.ok/x.a):'',x.streak,Math.round(x.sec/60)]));const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='stats-revisions-'+today()+'.csv';a.click()};
  if($('#admout'))$('#admout').onclick=()=>{sessionStorage.removeItem('rv-admpw');location.hash='accueil'};
- $$('[data-rdone]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.rdone;const r=ADM.ev.find(e=>e.id===id);try{if(!ADM.demo)await adminRpc('admin_report_done',{pw:sessionStorage.getItem('rv-admpw'),rid:id});r.d={...r.d,done:true};adminRender()}catch(x){toast('Échec : '+x.message)}})}
+ $$('[data-rdone]').forEach(b=>b.onclick=async()=>{const id=+b.dataset.rdone;const r=ADM.ev.find(e=>e.id===id);try{if(!ADM.demo)await adminRpc('admin_report_done',{pw:sessionStorage.getItem('rv-admpw'),rid:id});r.d={...r.d,done:true};adminRender()}catch(x){toast('Échec : '+x.message)}});
+ if($('#arGo')&&!ADM.demo){const pw=()=>sessionStorage.getItem('rv-admpw');
+  const loadAccts=async()=>{try{const list=await LOCK.adminAccounts(pw());const fdt=t=>t?new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+    $('#arN').textContent=list.length;$('#arList').innerHTML=list.map(a=>`<option value="${esc(a.n)}">`).join('');
+    $('#arTable').innerHTML=list.length?`<table class="mini adm"><thead><tr><th>Pseudo</th><th>Créé le</th><th>Dernière activité</th></tr></thead><tbody>${list.map(a=>`<tr><td><b>${esc(a.n)}</b></td><td>${fdt(a.created)}</td><td>${fdt(a.progress_updated)}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">Aucun compte central pour l’instant. Les comptes apparaîtront ici dès que tes camarades se connecteront après la mise en place.</p>'}
+   catch(x){$('#arTable').innerHTML='<p class="hint">Impossible de charger les comptes ('+esc(x.message)+').</p>'}};
+  $('#arGen').onclick=()=>{$('#arP').value='rev-'+Math.random().toString(36).slice(2,8)};
+  $('#arGo').onclick=async()=>{const u=$('#arU').value.trim(),np=$('#arP').value;const msg=$('#arMsg');
+   if(!u){msg.innerHTML='<b class="ko">Indique l’identifiant du camarade.</b>';return}
+   if(np.length<8){msg.innerHTML='<b class="ko">Le mot de passe doit faire au moins 8 caractères.</b>';return}
+   msg.textContent='Réinitialisation…';try{await LOCK.adminResetPassword(pw(),u,np);msg.innerHTML=`<b class="ok">C’est fait.</b> Donne à <b>${esc(u)}</b> ce nouveau mot de passe : <code>${esc(np)}</code>. Il pourra se connecter de n’importe quel appareil avec.`}
+   catch(x){msg.innerHTML='<b class="ko">Échec : '+esc(x.message==='nouser'?'aucun compte à ce nom.':x.message==='forbidden'?'mot de passe admin refusé.':x.message)+'</b>'}};
+  loadAccts()}}
 function demoEvents(){const names=['LaMaveillance','TontonTorres','Inès','Kevin_93','Yanis','Sarah.L','Tom','Lucas'],ev=[];let id=1;const now=Date.now(),subs=['b1r','b1b','cejma','cyber','web','sys'];
  names.forEach((n,k)=>{const u=n.toLowerCase(),created=now-(60-k*7)*864e5;ev.push({id:id++,u,kind:k<2?'hello':'signup',ts:new Date(created).toISOString(),d:{n,created}});
   const freq=[.8,.5,.9,.15,.6,.7,.3,.05][k];for(let d=Math.floor((now-created)/864e5);d>=0;d--){if(Math.random()>freq)continue;const t=now-d*864e5-((8+Math.floor(Math.random()*14))%24)*36e5+Math.random()*36e5;const a=10+Math.floor(Math.random()*50);const s={};s[subs[Math.floor(Math.random()*subs.length)]]=a;
@@ -1445,7 +1488,7 @@ $('#menu').onclick=()=>$('#side').classList.toggle('open');
 $('#side').addEventListener('click',e=>{if(e.target===$('#side'))$('#side').classList.remove('open')});
 $('#sform').onsubmit=e=>{e.preventDefault();if(location.hash==='#recherche')doSearch($('#sq').value);else location.hash='recherche';$('#sq').blur()};
 (async()=>{
- try{const U=await LOCK.unlock();SKEY='rev-s1-'+U.u;loadST();try{TEL.start(U,U.created)}catch(x){}const core=await LOCK.bundle('core');const c=core.catalog,r=core.rev,q=core.qcm;CAT=c;CH=r.chapters;REVCARDS=r.cards;OLDQ=r.quiz;EXS=r.ex;QCM=q}catch(e){$('#main').innerHTML='<div class="band"><div class="empty"><p>Le contenu n’a pas pu être chargé.</p><button class="btn hl" onclick="LOCK.logout()">Se reconnecter</button></div></div>';return}
+ try{const U=await LOCK.unlock();SKEY='rev-s1-'+U.u;CURU=U.u;loadST();await syncPull();try{TEL.start(U,U.created)}catch(x){}const core=await LOCK.bundle('core');const c=core.catalog,r=core.rev,q=core.qcm;CAT=c;CH=r.chapters;REVCARDS=r.cards;OLDQ=r.quiz;EXS=r.ex;QCM=q}catch(e){$('#main').innerHTML='<div class="band"><div class="empty"><p>Le contenu n’a pas pu être chargé.</p><button class="btn hl" onclick="LOCK.logout()">Se reconnecter</button></div></div>';return}
  CAT.forEach(d=>BYID[d.id]=d);CH.forEach(c=>CHM[c.id]=c);buildCards();buildItems();
  if(ST.known){for(const k of Object.keys(ST.known)){const[s,f]=k.split('|');const c=CARDS.find(x=>x.s===s&&x.f===f);if(c)ST.box[c.id]=3}delete ST.known;save()}
  ST._lv=level(ST.xp);route();
