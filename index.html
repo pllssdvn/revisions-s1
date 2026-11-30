@@ -394,6 +394,15 @@ textarea.field{width:100%;resize:vertical;font:inherit;line-height:1.5}
 <label>Mot de passe<input type="password" id="gp" name="password" autocomplete="current-password" required></label>
 <label class="rem"><input type="checkbox" id="grem" checked>Rester connecté sur cet appareil</label>
 <div class="err" id="gerr" role="alert"></div><button id="gbtn">Se connecter</button></form>
+<p class="gnote" id="flost" style="text-align:center;margin-top:10px"><a href="#" id="flostlink">Mot de passe oublié ?</a></p>
+<form id="rform" hidden autocomplete="off">
+<p class="gnote">Entre ton identifiant et le code d’invitation pour choisir un nouveau mot de passe. Ta progression sur cet appareil est conservée.</p>
+<label>Identifiant<input type="text" id="ru" autocomplete="username" required></label>
+<label>Code d’invitation<input type="text" id="rc" autocomplete="off" required></label>
+<label>Nouveau mot de passe (8 caractères min.)<input type="password" id="rp" autocomplete="new-password" required minlength="8"></label>
+<label>Confirme le nouveau mot de passe<input type="password" id="rp2" autocomplete="new-password" required></label>
+<div class="err" id="rerr" role="alert"></div><button id="rbtn">Réinitialiser le mot de passe</button>
+<p class="gnote" style="text-align:center;margin-top:10px"><a href="#" id="rback">← Retour à la connexion</a></p></form>
 <form id="sform2" hidden autocomplete="off">
 <label>Choisis un identifiant<input type="text" id="su" autocomplete="username" required minlength="3" maxlength="30"></label>
 <label>Mot de passe (8 caractères min.)<input type="password" id="sp" autocomplete="new-password" required minlength="8"></label>
@@ -422,7 +431,9 @@ window.LOCK=(()=>{
  function remember(rec,raw,keep){const v=JSON.stringify({u:rec.u,n:rec.n,k:bu(raw)});sessionStorage.setItem('rv-k',v);if(keep)localStorage.setItem('rv-k',v)}
  L.unlock=async()=>{meta=await(await fetch('data/keys.json?t='+Date.now(),{cache:'no-store'})).json();const st=await tryStored();if(st){try{await L.bundle('core');return st}catch(e){key=null;cache={};localStorage.removeItem('rv-k');sessionStorage.removeItem('rv-k')}}
   const g=$g('gate');g.hidden=false;$g('gu').focus();if(window.SUPA&&SUPA.url&&SUPA.key)$g('telnote').hidden=false;
-  document.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{const up=b.dataset.gt==='up';document.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('on',x===b));$g('gform').hidden=up;$g('sform2').hidden=!up;(up?$g('su'):$g('gu')).focus()});
+  document.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>{const up=b.dataset.gt==='up';document.querySelectorAll('[data-gt]').forEach(x=>x.classList.toggle('on',x===b));$g('gform').hidden=up;$g('sform2').hidden=!up;$g('rform').hidden=true;$g('flost').hidden=up;(up?$g('su'):$g('gu')).focus()});
+  $g('flostlink').onclick=e=>{e.preventDefault();document.querySelectorAll('[data-gt]').forEach(x=>x.classList.remove('on'));$g('gform').hidden=true;$g('sform2').hidden=true;$g('flost').hidden=true;$g('rform').hidden=false;$g('ru').focus()};
+  $g('rback').onclick=e=>{e.preventDefault();document.querySelector('[data-gt="in"]').classList.add('on');$g('rform').hidden=true;$g('sform2').hidden=true;$g('gform').hidden=false;$g('flost').hidden=false;$g('gu').focus()};
   return new Promise(res=>{
    $g('gform').onsubmit=async e=>{e.preventDefault();const btn=$g('gbtn'),err=$g('gerr');err.textContent='';btn.disabled=true;btn.textContent='Vérification…';
     const u=$g('gu').value.trim().toLowerCase(),p=$g('gp').value;const rec=meta.users.find(x=>x.u===u)||loc()[u];
@@ -441,6 +452,18 @@ window.LOCK=(()=>{
      const all=loc();all[u]=rec;localStorage.setItem('rv-accounts',JSON.stringify(all));
      key=await imp(raw);L.user=n;remember(rec,raw,true);g.hidden=true;res({u,n,isNew:true,created:rec.created})}
     catch(x){err.textContent=x.message==='code'?'Code d’invitation incorrect.':'Impossible de créer le compte sur cet appareil.';btn.disabled=false;btn.textContent='Créer mon compte'}};
+   $g('rform').onsubmit=async e=>{e.preventDefault();const btn=$g('rbtn'),err=$g('rerr');err.textContent='';
+    const n=$g('ru').value.trim(),u=n.toLowerCase(),c=$g('rc').value.trim(),p=$g('rp').value,p2=$g('rp2').value;
+    if(meta.users.some(x=>x.u===u)){err.textContent='Ce compte principal a un mot de passe fixe, qui ne se change pas ici.';return}
+    if(p.length<8){err.textContent='Mot de passe trop court (8 caractères minimum).';return}
+    if(p!==p2){err.textContent='Les deux mots de passe ne sont pas identiques.';return}
+    btn.disabled=true;btn.textContent='Réinitialisation…';
+    try{let raw;try{raw=await unwrap(meta.invite,c)}catch(x){throw new Error('code')}
+     const prev=loc()[u]||{};const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kek(p,salt,['encrypt']);
+     const wk=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw);const rec={u,n:prev.n||n,s:bu(salt),i:bu(iv),k:bu(wk),created:prev.created||Date.now()};
+     const all=loc();all[u]=rec;localStorage.setItem('rv-accounts',JSON.stringify(all));
+     key=await imp(raw);L.user=rec.n;remember(rec,raw,true);g.hidden=true;res({u,n:rec.n,created:rec.created})}
+    catch(x){err.textContent=x.message==='code'?'Code d’invitation incorrect.':'Impossible de réinitialiser sur cet appareil.';btn.disabled=false;btn.textContent='Réinitialiser le mot de passe'}};
   })};
  L.bundle=name=>cache[name]||(cache[name]=(async()=>{const r=await fetch('data/'+name+'.bin?v='+encodeURIComponent((meta&&meta.v)||''),{cache:'no-cache'});if(!r.ok)throw new Error('fetch');const buf=new Uint8Array(await r.arrayBuffer());
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
